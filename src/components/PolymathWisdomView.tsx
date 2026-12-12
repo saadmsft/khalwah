@@ -19,6 +19,7 @@ import {
   type PolymathBrief,
   generatePolymathSpark,
 } from "@/data/khalwahData";
+import { IlluminatedBanner } from "@/components/SufiOrnaments";
 import type { Locale } from "@/i18n/strings";
 
 interface PolymathWisdomViewProps {
@@ -119,6 +120,26 @@ export const PolymathWisdomView: React.FC<PolymathWisdomViewProps> = ({
 
   return (
     <div className="space-y-5">
+      <IlluminatedBanner
+        image="art/bayt-al-hikmah.jpg"
+        arabicKicker="بيت الحكمة · الحكماء والموسوعيون"
+        title={
+          locale === "ar"
+            ? "بيت الحكمة — الموسوعية ومحاسبة القلب"
+            : locale === "ur"
+              ? "بیت الحکمت — جامع العلوم مطالعہ اور محاسبہ"
+              : "Bayt al-Hikmah — Polymath Folios & Muhasabah Vault"
+        }
+        subtitle={
+          locale === "ar"
+            ? "اثنا عشر حكيماً من الغزالي والفارابي وابن سينا وابن الهيثم والبيروني والرومي، مع دفتر محاسبة يُصدَّر بصيغة Markdown."
+            : locale === "ur"
+              ? "امام غزالی، الفارابی، ابنِ سینا، ابنِ الہیثم، البیرونی اور رومی کی حکمت اور نجی دفترِ محاسبہ۔"
+              : "Twelve illuminated folios uniting classical Islamic polymaths & Sufi sages with cross-domain sparks and a private Markdown vault."
+        }
+        metaRight={`12 Sages · ${notes.length} Notes`}
+      />
+
       {/* 1. ILLUMINATED SAGE & POLYMATH FOLIO */}
       <article
         className="rounded-2xl p-5 sm:p-6 space-y-4"

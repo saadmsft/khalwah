@@ -3,7 +3,6 @@ import {
   CloudRain,
   Disc3,
   Flame,
-  Music2,
   RotateCcw,
   Sliders,
   Trash2,
@@ -22,6 +21,7 @@ import {
   type NatureBedId,
   type StemLevels,
 } from "@/data/khalwahData";
+import { IlluminatedBanner } from "@/components/SufiOrnaments";
 import type { Locale } from "@/i18n/strings";
 
 interface SamaMaqamViewProps {
@@ -82,24 +82,28 @@ export const SamaMaqamView: React.FC<SamaMaqamViewProps> = ({
 
   return (
     <div className="space-y-6">
+      <IlluminatedBanner
+        image="art/sama-instruments.jpg"
+        arabicKicker="كتاب الموسيقى الكبير · الفارابي"
+        title={
+          locale === "ar"
+            ? "المقامات الصوتية ومازج السماع"
+            : locale === "ur"
+              ? "کلاسیکی مقامات اور سماع اسٹوڈیو"
+              : "Classical Maqamat & 4-Stem Sama' Studio"
+        }
+        subtitle={
+          locale === "ar"
+            ? "ستة مقامات أصيلة مع ربع الصوت (-50¢)، والناي والعود والدف وأصوات الطبيعة المحلية."
+            : locale === "ur"
+              ? "چھ مستند مقامات (-50¢)، ڈرون، بانسری، عود، دف اور قدرتی ماحول۔"
+              : "Six authentic classical scales with -50¢ microtonal tuning — sculpt Tanpura Drone, Airy Ney, Oud, and Sufi Daf live."
+        }
+        metaRight={`${activeMaqam.tonicLabel} · ${activeMaqam.classicalHour}`}
+      />
+
       {/* 1. AL-FARABI MAQAMAT */}
       <div className="space-y-3">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Music2 className="w-4 h-4" style={{ color: "var(--gold)" }} aria-hidden="true" />
-            <h2 className="font-serif text-xl font-semibold" style={{ color: "var(--ink-primary)" }}>
-              {locale === "ar"
-                ? "المقامات الصوتية (كتاب الموسيقى الكبير للفارابي)"
-                : locale === "ur"
-                  ? "کلاسیکی مقاماتِ موسیقی (الفارابی)"
-                  : "Classical Maqamat — Al-Farabi Acoustic Modes"}
-            </h2>
-          </div>
-          <span className="ltr-mono text-[11px]" style={{ color: "var(--jade)" }}>
-            Active: {activeMaqam.tonicLabel} · {activeMaqam.classicalHour}
-          </span>
-        </div>
-
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {MAQAMAT.map((m) => {
             const active = maqam === m.id;

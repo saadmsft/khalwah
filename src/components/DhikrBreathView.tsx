@@ -17,6 +17,7 @@ import {
   type MaqamId,
 } from "@/data/khalwahData";
 import type { DhikrMicSnapshot } from "@/audio/dhikrMic";
+import { IlluminatedBanner } from "@/components/SufiOrnaments";
 import type { Locale } from "@/i18n/strings";
 
 interface DhikrBreathViewProps {
@@ -143,6 +144,26 @@ export const DhikrBreathView: React.FC<DhikrBreathViewProps> = ({
 
   return (
     <div className="space-y-6">
+      <IlluminatedBanner
+        image="art/tasbih-sanctuary.jpg"
+        arabicKicker="مسبحة الذِكر وپاسِ انفاس"
+        title={
+          locale === "ar"
+            ? "الذِكر والتسبيح والتنفّس القلبي"
+            : locale === "ur"
+              ? "ذکر، تسبیح اور پاسِ انفاس"
+              : "Dhikr Sanctuary, Offline Mic & Breathwork"
+        }
+        subtitle={
+          locale === "ar"
+            ? "تسبيح فاطمة وأسماء الله الحسنى مع عدّاد صوتي محلي و7 بروتوكولات تنفس."
+            : locale === "ur"
+              ? "تسبیحِ فاطمہ، اسماء الحسنیٰ، آف لائن آواز شناسی اور 7 تنفس کے طریقے۔"
+              : "Pas-e-Anfas breath watchfulness, Tasbih Fatimah, Asma al-Husna, and 100% on-device Zikr e Jahri voice counting."
+        }
+        metaRight={`Today: ${dhikrTodayTotal} Dhikr`}
+      />
+
       {/* TOP SPLIT: Active Tasbih Card + Offline Zikr e Jahri Microphone */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Active Remembrance & Controls */}

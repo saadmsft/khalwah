@@ -52,8 +52,8 @@ import {
 import {
   CornerFiligree,
   ManuscriptRule,
-  RubElHizbMark,
 } from "@/components/SufiOrnaments";
+import { assetUrl } from "@/lib/assets";
 import { JourneysView } from "@/components/JourneysView";
 import { DhikrBreathView } from "@/components/DhikrBreathView";
 import { SamaMaqamView } from "@/components/SamaMaqamView";
@@ -602,6 +602,18 @@ export default function App() {
       title,
       artist: "Khalwah (خلوة) · Sufi Dhikr & Polymath Sanctuary",
       album: activeJourney?.nameEn ?? maqamDef.nameEn,
+      artwork: [
+        {
+          src: new URL(assetUrl("art/khalwah-emblem-192.png"), window.location.href).href,
+          sizes: "192x192",
+          type: "image/png",
+        },
+        {
+          src: new URL(assetUrl("art/khalwah-emblem-512.png"), window.location.href).href,
+          sizes: "512x512",
+          type: "image/png",
+        },
+      ],
     });
     ms.playbackState = isPlaying ? "playing" : "paused";
 
@@ -773,18 +785,14 @@ export default function App() {
       {/* Illuminated Header Bar */}
       <header className="relative z-20 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-4 pb-2">
         <div className="folio-card rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-          {/* Brand Calligraphy */}
-          <div className="flex items-center gap-2.5">
-            <div
-              className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
-              style={{
-                background: "var(--bg-subtle)",
-                border: "1px solid var(--border-strong)",
-                color: "var(--gold)",
-              }}
-            >
-              <RubElHizbMark className="w-5 h-5" />
-            </div>
+          {/* Brand Calligraphy + Illuminated Gold Astrolabe Logo */}
+          <div className="flex items-center gap-3">
+            <img
+              src={assetUrl("art/khalwah-emblem.png")}
+              alt="Khalwah Illuminated Emblem"
+              className="w-10 h-10 rounded-full object-cover shrink-0 shadow-[0_0_16px_rgba(217,168,91,0.38)]"
+              style={{ border: "1.5px solid var(--border-strong)" }}
+            />
             <div>
               <div className="flex items-baseline gap-2">
                 <span
@@ -959,9 +967,36 @@ export default function App() {
             candleMode ? "max-w-2xl mx-auto my-6" : ""
           }`}
         >
+          {/* Atmospheric Illuminated Architectural Backdrop (shifts gently with practice mode) */}
+          <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+            <img
+              src={assetUrl(
+                modeId === "hikmah"
+                  ? "art/bayt-al-hikmah.jpg"
+                  : modeId === "jahri"
+                    ? "art/tasbih-sanctuary.jpg"
+                    : "art/khanqah-sanctuary.jpg"
+              )}
+              alt=""
+              className="w-full h-full object-cover object-center transition-opacity duration-1000"
+              style={{
+                opacity: candleMode ? 0.11 : theme === "parchment" ? 0.11 : 0.24,
+              }}
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  theme === "parchment" && !candleMode
+                    ? "radial-gradient(circle at 50% 34%, rgba(251,247,238,0.82) 0%, rgba(251,247,238,0.95) 68%)"
+                    : "radial-gradient(circle at 50% 34%, rgba(16,13,9,0.52) 0%, rgba(13,10,7,0.93) 72%)",
+              }}
+            />
+          </div>
+
           <CornerFiligree />
 
-          <div className="relative space-y-5">
+          <div className="relative z-10 space-y-5">
             {/* Active Guided Journey Ribbon */}
             {activeJourney && activeStage && (
               <div

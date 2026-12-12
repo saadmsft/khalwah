@@ -1,6 +1,7 @@
 import React from "react";
-import { ArrowRight, Compass, Play, RotateCcw, SkipForward, Square } from "lucide-react";
+import { ArrowRight, Play, RotateCcw, SkipForward, Square } from "lucide-react";
 import { GUIDED_JOURNEYS, type GuidedJourney } from "@/data/khalwahData";
+import { IlluminatedBanner } from "@/components/SufiOrnaments";
 import type { Locale } from "@/i18n/strings";
 
 interface JourneysViewProps {
@@ -35,27 +36,25 @@ export const JourneysView: React.FC<JourneysViewProps> = ({
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <div>
-          <div className="flex items-center gap-2">
-            <Compass className="w-4 h-4" style={{ color: "var(--gold)" }} aria-hidden="true" />
-            <h2 className="font-serif text-xl font-semibold" style={{ color: "var(--ink-primary)" }}>
-              {locale === "ar"
-                ? "الرحلات الروحية والموسوعية"
-                : locale === "ur"
-                  ? "مربوط روحانی و علمی نشستیں"
-                  : "Guided Mystical & Polymath Journeys"}
-            </h2>
-          </div>
-          <p className="text-xs mt-0.5" style={{ color: "var(--ink-secondary)" }}>
-            {locale === "ar"
-              ? "تسلسل متناغم بين التنفس والذِكر والمقامات والسكون الصامت."
-              : locale === "ur"
-                ? "سانس، ذکر، کلاسیکی مقامات اور خاموش مراقبے کا مرحلہ وار سفر۔"
-                : "Unhurried multi-stage retreats flowing across Breathwork → Dhikr → Maqam Sama' → Pure Silence (Sukun)."}
-          </p>
-        </div>
-      </div>
+      <IlluminatedBanner
+        image="art/khanqah-sanctuary.jpg"
+        arabicKicker="الرحلات الروحية والموسوعية"
+        title={
+          locale === "ar"
+            ? "الرحلات الروحية والموسوعية"
+            : locale === "ur"
+              ? "مربوط روحانی و علمی نشستیں"
+              : "Guided Mystical & Polymath Journeys"
+        }
+        subtitle={
+          locale === "ar"
+            ? "تسلسل متناغم بين التنفس والذِكر والمقامات والسكون الصامت."
+            : locale === "ur"
+              ? "سانس، ذکر، کلاسیکی مقامات اور خاموش مراقبے کا مرحلہ وار سفر۔"
+              : "Unhurried multi-stage retreats flowing across Breathwork → Dhikr → Maqam Sama' → Pure Silence (Sukun)."
+        }
+        metaRight={`${GUIDED_JOURNEYS.length} Retreats`}
+      />
 
       {/* Active Journey Stepper */}
       {active && (

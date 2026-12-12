@@ -1,4 +1,64 @@
 import React from "react";
+import { assetUrl } from "@/lib/assets";
+
+// Illuminated Fine-Art Section Header Banner with warm manuscript scrim & gilt border
+export const IlluminatedBanner: React.FC<{
+  image: string;
+  arabicKicker: string;
+  title: string;
+  subtitle: string;
+  metaRight?: string;
+}> = ({ image, arabicKicker, title, subtitle, metaRight }) => (
+  <div
+    className="relative rounded-2xl overflow-hidden min-h-[132px] sm:min-h-[154px] flex items-end p-4 sm:p-5"
+    style={{ border: "1px solid var(--border-strong)" }}
+  >
+    <img
+      src={assetUrl(image)}
+      alt=""
+      aria-hidden="true"
+      loading="lazy"
+      className="absolute inset-0 w-full h-full object-cover object-center scale-[1.02]"
+    />
+    {/* Rich dark walnut scrim ensures crisp gold & ivory contrast in both Night and Parchment themes */}
+    <div
+      className="absolute inset-0"
+      style={{
+        background:
+          "linear-gradient(95deg, rgba(12, 9, 6, 0.90) 0%, rgba(12, 9, 6, 0.72) 55%, rgba(12, 9, 6, 0.38) 100%)",
+      }}
+      aria-hidden="true"
+    />
+    <div className="relative z-10 w-full flex flex-wrap items-end justify-between gap-3">
+      <div className="space-y-0.5 max-w-xl">
+        <p
+          lang="ar"
+          dir="rtl"
+          className="inline-block font-arabic text-base sm:text-lg leading-tight"
+          style={{ color: "#EBC37C" }}
+        >
+          {arabicKicker}
+        </p>
+        <h2 className="font-serif text-xl sm:text-2xl font-bold leading-snug text-[#F7EEDB]">
+          {title}
+        </h2>
+        <p className="text-xs leading-relaxed text-[#D8CBB2]">{subtitle}</p>
+      </div>
+      {metaRight && (
+        <span
+          className="ltr-mono text-[10.5px] px-3 py-1 rounded-full shrink-0"
+          style={{
+            background: "rgba(12, 9, 6, 0.72)",
+            border: "1px solid rgba(235, 195, 124, 0.42)",
+            color: "#EBC37C",
+          }}
+        >
+          {metaRight}
+        </span>
+      )}
+    </div>
+  </div>
+);
 
 // Authentic 8-pointed Rub el Hizb emblem (۞)
 export const RubElHizbMark: React.FC<{ className?: string }> = ({

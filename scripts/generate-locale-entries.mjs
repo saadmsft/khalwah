@@ -5,13 +5,16 @@ const distDir = path.resolve(import.meta.dirname, "../dist");
 const indexPath = path.join(distDir, "index.html");
 const html = fs.readFileSync(indexPath, "utf8");
 
-// Rewrite ./assets/ to ../assets/ for /ar/ and /ur/ subdirectories
-const subDirHtml = html.replace(/(src|href)="\.\/assets\//g, '$1="../assets/');
+// Rewrite ./assets/, ./art/, and ./manifest.webmanifest to ../ for /ar/ and /ur/ subdirectories
+const subDirHtml = html
+  .replace(/(src|href)="\.\/assets\//g, '$1="../assets/')
+  .replace(/(src|href)="\.\/art\//g, '$1="../art/')
+  .replace('href="./manifest.webmanifest"', 'href="../manifest.webmanifest"');
 
 const arHtml = subDirHtml
   .replace(
     '<html lang="en" data-theme="khanqah">',
-    '<html lang="ar" dir="rtl" data-theme="khanqah" data-default-lang="ar">'
+    '<html lang="ar" dir="rtl" data-theme="khanqah" data-default-lang="ar" data-asset-prefix="../">'
   )
   .replace(
     /<title>[\s\S]*?<\/title>/,
@@ -21,7 +24,7 @@ const arHtml = subDirHtml
 const urHtml = subDirHtml
   .replace(
     '<html lang="en" data-theme="khanqah">',
-    '<html lang="ur" dir="rtl" data-theme="khanqah" data-default-lang="ur">'
+    '<html lang="ur" dir="rtl" data-theme="khanqah" data-default-lang="ur" data-asset-prefix="../">'
   )
   .replace(
     /<title>[\s\S]*?<\/title>/,

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D0A07"/>
+      <stop offset="50%" stop-color="#17120C"/>
+      <stop offset="100%" stop-color="#0B0E0D"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#D9A85B" stop-opacity="0.24"/>
+      <stop offset="55%" stop-color="#2D8A7B" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0D0A07" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9A6C22"/>
+      <stop offset="50%" stop-color="#EBC37C"/>
+      <stop offset="100%" stop-color="#9A6C22"/>
+    </linearGradient>
+    <pattern id="lattice" width="64" height="64" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#D9A85B" stroke-opacity="0.09" stroke-width="0.7">
+        <rect x="18" y="18" width="28" height="28"/>
+        <rect x="18" y="18" width="28" height="28" transform="rotate(45 32 32)"/>
+        <circle cx="32" cy="32" r="4"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="1200" height="280" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="280" rx="20" fill="url(#lattice)"/>
+  <rect width="1200" height="280" rx="20" fill="url(#halo)"/>
+  <rect x="14" y="14" width="1172" height="252" rx="14" fill="none" stroke="url(#gold)" stroke-opacity="0.45" stroke-width="1.2"/>
+  <rect x="22" y="22" width="1156" height="236" rx="10" fill="none" stroke="#D9A85B" stroke-opacity="0.2" stroke-width="0.8"/>
+
+  <!-- Left & Right Rub el Hizb Medallions -->
+  <g transform="translate(150 140)" fill="none" stroke="#D9A85B" stroke-width="1.4" opacity="0.72">
+    <circle r="48" stroke-opacity="0.35"/>
+    <circle r="40" stroke-dasharray="3 5" stroke-opacity="0.45"/>
+    <rect x="-24" y="-24" width="48" height="48"/>
+    <rect x="-24" y="-24" width="48" height="48" transform="rotate(45)"/>
+    <circle r="6" fill="#2D8A7B" stroke="#EBC37C"/>
+  </g>
+  <g transform="translate(1050 140)" fill="none" stroke="#D9A85B" stroke-width="1.4" opacity="0.72">
+    <circle r="48" stroke-opacity="0.35"/>
+    <circle r="40" stroke-dasharray="3 5" stroke-opacity="0.45"/>
+    <rect x="-24" y="-24" width="48" height="48"/>
+    <rect x="-24" y="-24" width="48" height="48" transform="rotate(45)"/>
+    <circle r="6" fill="#2D8A7B" stroke="#EBC37C"/>
+  </g>
+
+  <!-- Central Calligraphic Title -->
+  <text x="600" y="96" text-anchor="middle" fill="#EBC37C" font-family="Amiri, Georgia, serif" font-size="56" font-weight="700">خَلوة</text>
+  <text x="600" y="146" text-anchor="middle" fill="#F5ECD8" font-family="Cormorant Garamond, Georgia, serif" font-size="38" font-weight="600" letter-spacing="6">KHALWAH</text>
+
+  <line x1="340" y1="168" x2="860" y2="168" stroke="url(#gold)" stroke-opacity="0.55" stroke-width="1"/>
+  <circle cx="600" cy="168" r="3.5" fill="#EBC37C"/>
+
+  <text x="600" y="202" text-anchor="middle" fill="#CBBDA3" font-family="Georgia, serif" font-style="italic" font-size="16">
+    Illuminated Sufi Dhikr · Pas-e-Anfas Breathwork · Al-Farabi Maqam Sama' · Bayt al-Hikmah Polymath Sanctuary
+  </text>
+  <text x="600" y="232" text-anchor="middle" fill="#3B9C8A" font-family="monospace" font-size="12" letter-spacing="1.8">
+    EN · العربية RTL · اردو نستعلیق   |   100% OFFLINE WEB AUDIO &amp; LOCAL VAULT
+  </text>
+</svg>

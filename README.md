@@ -1,49 +1,90 @@
-# Khalwah (خلوة)
+<p align="center">
+  <img src="public/art/readme-crest.svg" alt="Khalwah (خلوة) — Illuminated Sufi Dhikr & Polymath Sanctuary" width="100%" />
+</p>
 
-### Illuminated Sufi Dhikr, Breathwork, Al-Farabi Maqam Sama' & Bayt al-Hikmah Polymath Sanctuary
+<p align="center">
+  <img src="public/art/khalwah-emblem-192.png" alt="Khalwah Gilded Rub el Hizb Astrolabe Emblem" width="112" />
+</p>
 
-> **أَلَا بِذِكْرِ اللّٰهِ تَطْمَئِنُّ الْقُلُوبُ**  
-> *"Verily, in the remembrance of Allah do hearts find rest."* — Qur'an 13:28
+<p align="center">
+  <strong>أَلَا بِذِكْرِ اللّٰهِ تَطْمَئِنُّ الْقُلُوبُ</strong><br />
+  <em>"Verily, in the remembrance of Allah do hearts find rest." — Qur'an 13:28</em>
+</p>
 
-**Live Web Sanctuary (GitHub Pages — 100% Offline Audio & Local Vault):**
-- **English:** https://saadmsft.github.io/khalwah/
-- **العربية (Arabic RTL):** https://saadmsft.github.io/khalwah/ar/
-- **اردو (Urdu Nastaliq RTL):** https://saadmsft.github.io/khalwah/ur/
+<p align="center">
+  <a href="https://saadmsft.github.io/khalwah/"><strong>✦ Launch Sanctuary (English)</strong></a> &nbsp;·&nbsp;
+  <a href="https://saadmsft.github.io/khalwah/ar/"><strong>العربية (RTL)</strong></a> &nbsp;·&nbsp;
+  <a href="https://saadmsft.github.io/khalwah/ur/"><strong>اردو نستعلیق (RTL)</strong></a>
+</p>
+
+---
+
+## Illuminated Gallery
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="public/art/khanqah-sanctuary.jpg" alt="Pre-Dawn Khanqah Sanctuary" /><br />
+      <strong>Khalwah &amp; Silent Muraqabah</strong><br />
+      <sub>Pure Maqam Drone → Automatic Pure Silence (<em>Sukun · السكون</em>) Tail</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="public/art/tasbih-sanctuary.jpg" alt="Honey-Amber & Turquoise Tasbih Sanctuary" /><br />
+      <strong>Pas-e-Anfas &amp; Zikr e Jahri</strong><br />
+      <sub>33-Bead Astrolabe Ring · 100% Offline Vocal-Band Mic Counter · 16 Presets</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="public/art/sama-instruments.jpg" alt="Classical Sufi Sama' Instruments — Oud, Ney & Daf" /><br />
+      <strong>Al-Farabi Maqamat &amp; 4-Stem Sama'</strong><br />
+      <sub>Hijaz · Bayati (-50¢) · Rast (-50¢) · Saba (-50¢) · Nahawand · Segah (-50¢)</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="public/art/bayt-al-hikmah.jpg" alt="Bayt al-Hikmah Scholar Desk with Astrolabe & Illuminated Manuscript" /><br />
+      <strong>Bayt al-Hikmah Polymath Studio</strong><br />
+      <sub>12 Classical Sages · Cross-Domain Spark · Muhasabah Markdown Vault</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
 ## Philosophy & Craft
 
-Classical Islamic civilization never split **contemplative stillness** (*khalwah, dhikr, muraqabah*) from **polymath inquiry** (*Bayt al-Hikmah* — astronomy, acoustics, medicine, mathematics, and poetry). **Al-Farabi**, **Ibn Sina**, **Al-Ghazali**, **Ibn al-Haytham**, **Al-Biruni**, and **Rumi** understood that polishing the mirror of the heart and sharpening the intellect are one unified discipline.
+Classical Islamic civilization never split **contemplative stillness** (*khalwah, dhikr, muraqabah*) from **polymath inquiry** (*Bayt al-Hikmah* — acoustics, astronomy, medicine, mathematics, and poetry). **Al-Farabi**, **Ibn Sina**, **Imam Al-Ghazali**, **Ibn al-Haytham**, **Al-Biruni**, **Ibn Arabi**, and **Mawlana Rumi** understood that polishing the mirror of the heart and sharpening the intellect are one unified discipline.
 
-**Khalwah** brings both together in a calm, illuminated manuscript interface — zero subscriptions, zero tracking, zero external audio dependencies.
+**Khalwah** brings both together in a serene, installable PWA sanctuary — **100% offline Web Audio synthesis, zero tracking, zero subscriptions, and zero external audio dependencies**.
 
-## Features
+## Core Pillars
 
-- **Sacred Astrolabe & Rub el Hizb (*۞*) Living Canvas**
-  - **Breath Mandala**: Slowly rotating 8-pointed Rub el Hizb star synced to *Pas-e-Anfas* (`5–5`, `اللّٰهُ / هُوَ`), Stanford RCT *Cyclic Physiological Sigh* (`2.5+1.5–8`), *Habs-e-Dam* (`4–8–8–2`), *4–7–8*, *Heart Coherence* (`5.5–5.5`), *Box*, and *Sahar Dawn Clarity*.
-  - **33-Bead Tasbih Ring**: Illuminated amber & jade beads around the astrolabe perimeter with wooden bead sound and `D` keyboard shortcut.
-  - **Sama' Wave**: Warm calligraphic audio waveform reacting live to the Maqam synthesis.
-- **Khalwah & Pure Silence (*Sukun · السكون*)**
-  - Configurable **Pure Silence Tail** (`Off / 5m / 10m / 15m`) that dissolves all audio smoothly over 4.5 seconds into complete silent *Muraqabah*, closing with a single gentle bell.
-  - **Three Native Sufi Palettes**: *Khanqah Night* (midnight walnut & burnished gold), *Samarkand Parchment* (warm illuminated cream paper & sepia ink), and *Candle Khalwah* (`F` key — ultra-dim nocturnal ember sanctuary).
-- **Offline Zikr e Jahri Microphone Counter**
-  - Local `180 Hz – 3.2 kHz` vocal formant burst detector with automatic room noise calibration, live threshold bar, and refractory pause control — **zero audio ever recorded or uploaded**.
-  - Built-in *Pas-e-Anfas*, *Tasbih Fatimah (33·33·34)*, *Tahlil*, *Istighfar*, *Salawat*, 10 *Asma al-Husna*, and custom phrases.
-- **Al-Farabi Microtonal Maqamat & 4-Stem Sama' Mixer**
-  - Real-time Web Audio synthesis across **6 classical Maqamat**: *Hijaz*, *Bayati (`-50¢`)*, *Rast (`-50¢`)*, *Saba (`-50¢`)*, *Nahawand*, and *Segah (`-50¢`)*.
-  - Sculpt **Tanpura Sub-Drone**, **Airy Ney Flute**, **Resonant Oud**, and **Sufi Daf Frame Drum**, blend offline **Courtyard Nature** (*Rain, Desert Wind, Mountain Stream, Hearth*), or drop your own local audio file into the **3-Band Isolator**.
-- **6 Guided Multi-Stage Journeys & Bayt al-Hikmah Polymath Studio**
-  - Auto-orchestrated retreats (*Khalwah & Silent Muraqabah*, *Sahar Awakening*, *Al-Farabi Maqam Sama'*, *Somatic Release & Ya Salaam*, *Bayt al-Hikmah Synthesis Sprint*, *Night Muhasabah & Sakina*).
-  - **12 Illuminated Polymath & Sufi-Sage Folios**, **Cross-Domain Synthesis Spark**, and private **Muhasabah & Tadabbur Vault** with 1-click **Markdown (`.md`) Export** for Obsidian / `QalamVault`.
-- **Background Media Session Controls**: Integrates with `navigator.mediaSession` for system & mobile lock-screen Play/Pause/Next controls.
+| Pillar | What's Inside |
+| --- | --- |
+| **Sacred Astrolabe & Rub el Hizb (*۞*) Canvas** | Live brass celestial astrolabe with 72 degree ticks, counter-rotating 8-pointed Rub el Hizb **Breath Mandala** (`اللّٰهُ / هُوَ`), interactive **33-Bead Tasbih Ring**, and **Sama' Wave**. |
+| **Khalwah & Pure Silence (*Sukun*)** | Continuous Tanpura + Airy Ney drone with a configurable **Pure Silence Tail** (`Off / 5m / 10m / 15m`) that dissolves audio over 4.5s into complete silence and closes with a single soft bell. |
+| **Three Illuminated Palettes** | **Khanqah Night** (smoked walnut & antique gold), **Samarkand Parchment** (warm cream illuminated folio & sepia ink), and **Candle Khalwah (`F`)** (ultra-dim nocturnal ember retreat). |
+| **Offline Zikr e Jahri Mic Counter** | Local `180 Hz – 3.2 kHz` vocal formant burst detector with room-noise calibration, refractory pause control, *Tasbih Fatimah (33·33·34)*, *Pas-e-Anfas*, 10 *Asma al-Husna*, and custom phrases — **zero audio ever recorded or uploaded**. |
+| **7 Contemplative & Clinical Breath Protocols** | *Pas-e-Anfas (`5–5` · `0.1 Hz HRV`)*, Stanford RCT *Cyclic Physiological Sigh (`2.5+1.5–8`)*, *Habs-e-Dam (`4–8–8–2`)*, *Heart Coherence (`5.5–5.5`)*, *4–7–8*, *Four-Fold Box*, and *Sahar Dawn Clarity*, with optional eyes-closed audio chimes. |
+| **Al-Farabi Maqamat & 4-Stem Sama' Mixer** | Real-time microtonal Web Audio synthesis across 6 Maqamat (*Hijaz, Bayati, Rast, Saba, Nahawand, Segah*), live **Tanpura / Airy Ney / Oud / Sufi Daf** stems, offline **Courtyard Nature** beds, plus **Drop-Your-Own Local Audio** (3-band Low/Mid/Air isolator). |
+| **6 Guided Journeys & Bayt al-Hikmah** | Auto-transitioning retreats (*Khalwah & Silent Muraqabah*, *Sahar Awakening*, *Al-Farabi Maqam Sama'*, *Somatic Release & Ya Salaam*, *Bayt al-Hikmah Synthesis Sprint*, *Night Muhasabah*), **12 Illuminated Scholar Folios**, **Cross-Domain Synthesis Spark**, and local **Muhasabah Vault** with 1-click `.md` export for Obsidian / `QalamVault`. |
+
+## Keyboard Shortcuts
+
+| Key | Action |
+| --- | --- |
+| `Space` | Enter Sanctuary / Pause audio |
+| `D` | Count Tasbih bead (+1 with wooden click) |
+| `F` | Toggle **Candle Khalwah** ultra-dim sanctuary |
+| `M` | Mute / Unmute |
+| `1` / `2` / `3` / `4` | Switch mode (*Khalwah* · *Pas-e-Anfas* · *Zikr e Jahri* · *Bayt al-Hikmah*) |
+| `Esc` | Leave Candle Khalwah |
 
 ## Local Development
 
 ```bash
 npm install
-npm run dev          # Local dev server
-npm run build:pages  # Production build + /ar/ & /ur/ RTL entrypoints
+npm run dev          # Start local dev server
+npm run build:pages  # Production build + /ar/ & /ur/ RTL GitHub Pages entrypoints
 ```
 
 ## License
