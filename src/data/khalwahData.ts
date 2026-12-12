@@ -925,6 +925,149 @@ export interface JourneyStage {
   guidance: string;
 }
 
+export interface MuraqabahStep {
+  number: number;
+  titleUr: string;
+  titleEn: string;
+  titleAr: string;
+  detailUr: string;
+  detailEn: string;
+  detailAr: string;
+}
+
+export interface MuraqabahPractice {
+  id: string;
+  orderLabel: string;
+  nameUr: string;
+  nameEn: string;
+  nameAr: string;
+  faizUr: string;
+  faizEn: string;
+  faizAr: string;
+  lightColorUr: string;
+  lightColorEn: string;
+  lightColorAr: string;
+  lightHex: string;
+  locusUr: string;
+  locusEn: string;
+  locusAr: string;
+  postureUr: string;
+  postureEn: string;
+  postureAr: string;
+  aphorismArabic: string;
+  aphorismGlossEn: string;
+  coupletPersian: string;
+  coupletGlossEn: string;
+  virtuesUr: string[];
+  virtuesEn: string[];
+  discourseUr: string[];
+  discourseEn: string[];
+  discourseAr: string[];
+  steps: MuraqabahStep[];
+  journeyId: string;
+  pairedMaqam: MaqamId;
+  pairedBreathId: string;
+  pairedDhikrId: string;
+}
+
+export const MURAQABAH_PRACTICES: MuraqabahPractice[] = [
+  {
+    id: "latifa-e-qalb",
+    orderLabel: "1",
+    nameUr: "لطیفۂ قلب",
+    nameEn: "Latifa-e-Qalb (Subtlety of the Heart)",
+    nameAr: "لطيفة القلب",
+    faizUr: "حضرت آدم علیہ السلام",
+    faizEn: "Prophet Adam (عليه السلام)",
+    faizAr: "سيدنا آدم عليه السلام",
+    lightColorUr: "زرد (سنہری نور)",
+    lightColorEn: "Golden-Yellow (Zard)",
+    lightColorAr: "أصفر ذهبي (أنوار زرد)",
+    lightHex: "#F2C14E",
+    locusUr: "بائیں سینے کے نیچے (مقامِ قلب)",
+    locusEn: "Two fingers below the left chest (Qalb)",
+    locusAr: "تحت الثدي الأيسر بإصبعين (موضع القلب)",
+    postureUr: "تشہد / اتحیات کی نشست",
+    postureEn: "Tashahhud (Attahiyyat) seated posture",
+    postureAr: "جلسة التشهّد (التحيات)",
+    aphorismArabic: "اِقْرَارٌ بِاللِّسَانِ وَ تَصْدِیْقٌ بِالْقَلْب",
+    aphorismGlossEn: "Affirmation upon the tongue, and living verification within the heart.",
+    coupletPersian: "چوں بصاحب دل رسی گوہر شوی",
+    coupletGlossEn: "When you reach a person of heart (Sahib-e-Dil), you yourself become a pearl.",
+    virtuesUr: ["یقین", "تسلیم و رضا", "صبر و شکر", "اطمینان و سکون", "توکّل", "اخلاص", "تقویٰ"],
+    virtuesEn: ["Yaqin (Certainty)", "Taslim & Rida", "Sabr & Shukr", "Itminan & Sukun", "Tawakkul", "Ikhlas", "Taqwa"],
+    discourseUr: [
+      "یہ دِل کے اندر ایک لطیفہ ربانی ہے۔ قلب اپنی لطافتوں کی وجہ سے بے حد وسیع ہے۔ اللہ کا نُور جو آسمانوں اور زمینوں میں نہیں سما سکتا وہ مومن کے قلب میں سما جاتا ہے۔ الفاظ زبان پر ہوتے ہیں لیکن ان کا اصلی جوہر یعنی کیفیت قلب میں ہوتی ہے۔ یہی تصدیق قلب کہلاتی ہے: اقْرَارٌ بِاللِّسَانِ وَ تَصْدِیْقٌ بِالْقَلْب۔",
+      "کیفیات ایک قلب سے دوسرے قلب میں نفوذ کرتی ہیں۔ جس طرح سرورِ کونین ﷺ کی صحبت نے ایمان والوں کو شرفِ صحابیت سے نوازا، اسی طرح آج بھی شیخ کی صحبت سے عملی زندگی کی اصلاح، محبتِ الٰہی اور عشق رسول ﷺ جیسی نعمتیں حاصل کی جا سکتی ہیں۔ «چوں بصاحب دل رسی گوہر شوی»",
+      "اس لطیفہ پر فیض حضرت آدم علیہ السلام سے آتا ہے۔ اس کے انوارات کا رنگ زرد ہوتا ہے۔ یہی لطیفہ انسانی اعمال پر حکومت کرتا ہے؛ اسی میں خواہشات پیدا ہوتی ہیں اور آرزوئیں بنتی ہیں جن کی تکمیل کے احکامات دماغ کو جاتے ہیں اور وہ پورے بدن کو ان کی تکمیل پر لگا دیتا ہے۔",
+      "تزکیہ کی ابتدا اور انتہا سب قلب کی اصلاح پر موقوف ہے۔ اللہ تعالیٰ پر یقین، تسلیم و رضا کی کیفیت، صبر و شکر کے جذبے، اطمینان و سکون، توکّل، اخلاص اور تقویٰ سبھی کا دارومدار قلب کی اصلاح پر ہوتا ہے۔",
+    ],
+    discourseEn: [
+      "Latifa-e-Qalb is a divine subtlety (Latifa-e-Rabbani) nested within the heart. Through its spiritual subtleties, the Qalb is immeasurably vast: the Divine Light (Noor) that neither the heavens nor the earth can contain finds room within the heart of a believer. Words reside upon the tongue, yet their true living essence — kaifiyat — dwells in the heart. This is Tasdiq bil-Qalb: affirmation by the tongue and verification by the heart.",
+      "Spiritual states permeate directly from one heart into another. Just as the blessed company (suhbat) of Prophet Muhammad ﷺ elevated the believers to the honor of companionship, keeping the company of a realized guide (Sahib-e-Dil) continues to refine practical character and awaken Divine love and love of the Messenger ﷺ.",
+      "The spiritual stream (faiz) upon this Latifa descends under Prophet Adam (peace be upon him), and the radiance of its lights (anwar) is golden-yellow (zard). This Latifa governs human action: aspirations and desires originate here, sending directives to the mind which then mobilizes the entire body.",
+      "Both the beginning and the culmination of purification (tazkiyah) rest upon reforming the Qalb. Certainty in Allah, surrender and contentment, patience and gratitude, serene tranquility, reliance, sincerity, and taqwa all blossom from an awakened heart.",
+    ],
+    discourseAr: [
+      "لطيفة القلب لطيفةٌ ربانيةٌ مودعةٌ في باطن القلب، وهي بلطائفها بالغةُ السَّعة؛ فنورُ الله الذي لا تسعه السماواتُ والأرض يسعه قلبُ المؤمن. الألفاظ تجري على اللسان، أما جوهرها الحيّ وكيفيّتها ففي القلب — وذلك هو التصديق القلبي: «إقرارٌ باللسان وتصديقٌ بالقلب».",
+      "تسري الكيفيات من قلبٍ إلى قلب؛ فكما أشرقت صحبةُ سيّد الكونين ﷺ على المؤمنين بشرف الصحبة، فكذلك تُورث صحبةُ أهل القلوب إصلاحَ العمل ومحبّةَ الله وعشقَ رسوله ﷺ.",
+      "يفيض على هذه اللطيفة فيضُ سيّدنا آدم عليه السلام، ولونُ أنوارها أصفرُ ذهبيّ (زرد). وهي اللطيفة الحاكمة على أعمال الإنسان؛ إذ تنبعث فيها الإرادات والرغبات فتبعث أوامرها إلى الدماغ فيسخّر البدن كلّه لتحقيقها.",
+      "بداية التزكية ونهايتها موقوفةٌ على إصلاح القلب؛ فعليه يقوم اليقين بالله، والتسليم والرضا، والصبر والشكر، والاطمئنان والسكينة، والتوكّل، والإخلاص، والتقوى.",
+    ],
+    steps: [
+      {
+        number: 1,
+        titleUr: "تشہد (اتحیات) کی نشست",
+        titleEn: "Tashahhud Posture",
+        titleAr: "جلسة التشهّد",
+        detailUr: "جس طرح نماز میں تشہد (اتحیات) میں بیٹھتے ہیں اسی طرح ادب اور سکون سے بیٹھ جائیں۔",
+        detailEn: "Sit calmly with reverent composure just as in the Tashahhud (Attahiyyat) posture of prayer.",
+        detailAr: "اجلس بأدب وسكينة كما تجلس في التشهّد (التحيات) في الصلاة.",
+      },
+      {
+        number: 2,
+        titleUr: "آنکھیں بند اور یکسوئی",
+        titleEn: "Close the Eyes & Release Distractions",
+        titleAr: "إغماض العينين والتخلية",
+        detailUr: "آنکھیں نرمی سے بند کر لیں اور دائیں بائیں کے تمام خیالات چھوڑ دیں۔",
+        detailEn: "Gently close your eyes and release all wandering thoughts to the right and left.",
+        detailAr: "أغمض عينيك برفق واترك كل الخواطر يميناً وشمالاً.",
+      },
+      {
+        number: 3,
+        titleUr: "قلب کے مقام پر مکمل توجہ",
+        titleEn: "Focus Entirely Upon the Qalb",
+        titleAr: "جمع التوجّه على موضع القلب",
+        detailUr: "اپنی پوری توجہ سینے میں بائیں جانب قلب کے مقام پر مرکوز کریں اور سنہری زرد نور کا تصور رکھیں۔",
+        detailEn: "Gather your full attention onto the locus of the heart in the left chest, sensing gentle golden-yellow light (Anwar-e-Zard).",
+        detailAr: "ركّز كامل توجّهك على موضع القلب في الجانب الأيسر من الصدر مستشعراً أنواره الذهبية الصفراء.",
+      },
+      {
+        number: 4,
+        titleUr: "سانس اندر: «اللّٰهُ» قلب میں",
+        titleEn: "Inhale: Draw 'Allah' Into the Heart",
+        titleAr: "الشهيق: إدخال لفظ «اللّٰهُ» إلى القلب",
+        detailUr: "آہستگی سے سانس اندر کھینچیں اور خیال کریں کہ اسمِ ذات «اللّٰهُ» سانس کے ساتھ سیدھا قلب میں اتر گیا۔",
+        detailEn: "Draw a slow, unhurried breath inward and envision the sacred Name 'Allah' descending with the breath directly into the Qalb.",
+        detailAr: "استنشق النَّفَس بهدوء وتصوّر أن لفظ الجلالة «اللّٰهُ» يدخل مع النَّفَس إلى عمق القلب.",
+      },
+      {
+        number: 5,
+        titleUr: "سانس باہر: «هُوَ» اور قلب پر ضرب",
+        titleEn: "Exhale: Release 'Hu' & Strike the Heart",
+        titleAr: "الزفير: خروج «هُوَ» وضرب القلب بالذكر",
+        detailUr: "سانس خارج کریں تو خیال کریں کہ لفظ «هُوَ» خارج ہوا اور اسم «اللّٰهُ» کی لطیف چوٹ سیدھی قلب پر لگی — سانس اندر «اللّٰهُ»، سانس باہر «هُوَ»۔",
+        detailEn: "As you exhale, release 'Hu' outward while sensing a gentle spiritual strike (zarb) of 'Allah' imprinting upon the Qalb — Inhale Allah, Exhale Hu.",
+        detailAr: "أخرج النَّفَس وتصوّر خروج «هُوَ» مع وقعٍ لطيف لضرب اسم «اللّٰهُ» على القلب — شهيق «اللّٰهُ»، زفير «هُوَ».",
+      },
+    ],
+    journeyId: "latifa-qalb-muraqabah",
+    pairedMaqam: "bayati",
+    pairedBreathId: "pas-e-anfas",
+    pairedDhikrId: "pas-e-anfas-dhikr",
+  },
+];
+
 export interface GuidedJourney {
   id: string;
   nameEn: string;
@@ -937,6 +1080,58 @@ export interface GuidedJourney {
 }
 
 export const GUIDED_JOURNEYS: GuidedJourney[] = [
+  {
+    id: "latifa-qalb-muraqabah",
+    nameEn: "1. Latifa-e-Qalb Muraqabah",
+    nameAr: "١. مراقبة لطيفة القلب (أنوار زرد)",
+    nameUr: "۱۔ مراقبہ لطیفۂ قلب (انوارِ زرد)",
+    subtitle: "Tashahhud Settling → Allahu / Hu Zarb-e-Qalb (Golden Light) → 5m Silent Itminan",
+    badge: "Latifa-e-Qalb",
+    totalMinutes: 17,
+    stages: [
+      {
+        id: "lq1",
+        title: "Tashahhud Posture & Heart Focus",
+        arabicTitle: "جلسة التشهّد وتوجّه القلب",
+        durationMin: 2,
+        mode: "khalwah",
+        maqam: "bayati",
+        breathId: "cyclic-sigh",
+        stems: KHALWAH_PURE_STEMS,
+        candleZen: true,
+        guidance:
+          "Sit in Tashahhud, close your eyes, let go of left and right, and rest all attention on the Qalb in the left chest.",
+      },
+      {
+        id: "lq2",
+        title: "Allahu / Hu · Zarb-e-Qalb (Anwar-e-Zard)",
+        arabicTitle: "ذكر «اللّٰهُ · هُوَ» وضرب القلب",
+        durationMin: 10,
+        mode: "pasEAnfas",
+        maqam: "bayati",
+        breathId: "pas-e-anfas",
+        dhikrId: "pas-e-anfas-dhikr",
+        stems: KHALWAH_PURE_STEMS,
+        candleZen: true,
+        guidance:
+          "Inhale: draw 'Allah' into the Qalb. Exhale: release 'Hu' as a gentle strike of 'Allah' illuminates the heart in golden-yellow light.",
+      },
+      {
+        id: "lq3",
+        title: "Silent Tasdiq & Itminan (Sukun)",
+        arabicTitle: "التصديق القلبي والسكون الصامت",
+        durationMin: 5,
+        mode: "khalwah",
+        maqam: "bayati",
+        breathId: "pas-e-anfas",
+        stems: KHALWAH_PURE_STEMS,
+        silentStillness: true,
+        candleZen: true,
+        guidance:
+          "Let all sound dissolve into pure silence. Rest in quiet verification of the heart (Tasdiq bil-Qalb).",
+      },
+    ],
+  },
   {
     id: "khalwah-silent-muraqabah",
     nameEn: "Khalwah & Silent Muraqabah",

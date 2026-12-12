@@ -31,6 +31,7 @@ export interface Strings {
   epigraphArabic: string;
   epigraphGloss: string;
   tabs: {
+    muraqabah: string;
     journeys: string;
     dhikr: string;
     sama: string;
@@ -75,6 +76,7 @@ export const STRINGS: Record<Locale, Strings> = {
     epigraphArabic: "أَلَا بِذِكْرِ اللّٰهِ تَطْمَئِنُّ الْقُلُوبُ",
     epigraphGloss: "Verily, in the remembrance of Allah do hearts find rest · 13:28",
     tabs: {
+      muraqabah: "Muraqabah & Lataif",
       journeys: "Ritual Journeys",
       dhikr: "Dhikr & Breath",
       sama: "Maqam & Sama'",
@@ -124,6 +126,7 @@ export const STRINGS: Record<Locale, Strings> = {
     epigraphArabic: "أَلَا بِذِكْرِ اللّٰهِ تَطْمَئِنُّ الْقُلُوبُ",
     epigraphGloss: "سورة الرعد · الآية ٢٨",
     tabs: {
+      muraqabah: "المراقبة واللطائف",
       journeys: "الرحلات الروحية",
       dhikr: "الذِكر والتنفّس",
       sama: "المقامات والسماع",
@@ -173,6 +176,7 @@ export const STRINGS: Record<Locale, Strings> = {
     epigraphArabic: "أَلَا بِذِكْرِ اللّٰهِ تَطْمَئِنُّ الْقُلُوبُ",
     epigraphGloss: "خبردار! اللہ کے ذکر ہی سے دلوں کو اطمینان نصیب ہوتا ہے · ۱۳:۲۸",
     tabs: {
+      muraqabah: "مراقبہ و لطائف",
       journeys: "روحانی نشستیں",
       dhikr: "ذکر اور تنفس",
       sama: "مقامات و سماع",

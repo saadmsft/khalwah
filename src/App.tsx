@@ -4,6 +4,7 @@ import {
   Compass,
   Feather,
   Flame,
+  Heart,
   Mic,
   Moon,
   Music2,
@@ -30,6 +31,7 @@ import {
   KHALWAH_PURE_STEMS,
   type MaqamId,
   type MuhasabahNote,
+  type MuraqabahPractice,
   type NatureBedId,
   POLYMATH_BRIEFS,
   type PolymathBrief,
@@ -55,6 +57,7 @@ import {
 } from "@/components/SufiOrnaments";
 import { assetUrl } from "@/lib/assets";
 import { JourneysView } from "@/components/JourneysView";
+import { MuraqabahView } from "@/components/MuraqabahView";
 import { DhikrBreathView } from "@/components/DhikrBreathView";
 import { SamaMaqamView } from "@/components/SamaMaqamView";
 import { PolymathWisdomView } from "@/components/PolymathWisdomView";
@@ -65,7 +68,7 @@ import {
   detectInitialLocale,
 } from "@/i18n/strings";
 
-type DockTab = "journeys" | "dhikr" | "sama" | "hikmah";
+type DockTab = "muraqabah" | "journeys" | "dhikr" | "sama" | "hikmah";
 type ThemePolarity = "khanqah" | "parchment";
 
 const STORAGE_DHIKR_KEY = "khalwah_dhikr_today_v1";
@@ -111,7 +114,7 @@ export default function App() {
   const [candleMode, setCandleMode] = useState<boolean>(false);
 
   const [modeId, setModeId] = useState<SanctuaryMode>("khalwah");
-  const [dockTab, setDockTab] = useState<DockTab>("journeys");
+  const [dockTab, setDockTab] = useState<DockTab>("muraqabah");
   const [canvasMode, setCanvasMode] = useState<CanvasViewMode>("breath");
 
   // Audio & Maqam State
@@ -219,6 +222,8 @@ export default function App() {
   );
   const activeStage: JourneyStage | null =
     activeJourney?.stages[activeStageIndex] ?? null;
+
+  const isLatifaQalbActive = activeJourneyId === "latifa-qalb-muraqabah";
 
   const inSilentStillness =
     Boolean(activeStage?.silentStillness) ||
@@ -500,6 +505,31 @@ export default function App() {
       }
     },
     [applyJourneyStage, engine, showToast]
+  );
+
+  const handleStartMuraqabahPractice = useCallback(
+    (practice: MuraqabahPractice, candleZen: boolean) => {
+      const journey = GUIDED_JOURNEYS.find((j) => j.id === practice.journeyId);
+      if (journey) {
+        setActiveJourneyId(journey.id);
+        setActiveStageIndex(0);
+        const first = journey.stages[0];
+        if (first) {
+          applyJourneyStage(first);
+          setCandleMode(candleZen);
+          setBreathAudioCues(candleZen);
+          engine.playBellChime("soft");
+          void engine.start().then(() => setIsPlaying(true));
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          showToast(
+            locale === "ur"
+              ? `${practice.nameUr} مراقبہ شروع — انوارِ زرد`
+              : `${practice.nameEn} · Anwar-e-Zard`
+          );
+        }
+      }
+    },
+    [applyJourneyStage, engine, locale, showToast]
   );
 
   const handleSkipStage = useCallback(() => {
@@ -971,11 +1001,13 @@ export default function App() {
           <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
             <img
               src={assetUrl(
-                modeId === "hikmah"
-                  ? "art/bayt-al-hikmah.jpg"
-                  : modeId === "jahri"
-                    ? "art/tasbih-sanctuary.jpg"
-                    : "art/khanqah-sanctuary.jpg"
+                isLatifaQalbActive
+                  ? "art/latifa-qalb.jpg"
+                  : modeId === "hikmah"
+                    ? "art/bayt-al-hikmah.jpg"
+                    : modeId === "jahri"
+                      ? "art/tasbih-sanctuary.jpg"
+                      : "art/khanqah-sanctuary.jpg"
               )}
               alt=""
               className="w-full h-full object-cover object-center transition-opacity duration-1000"
@@ -1069,6 +1101,7 @@ export default function App() {
               dhikrTarget={activeDhikrTarget}
               progressPct={progressPct}
               silentStillness={inSilentStillness}
+              latifaQalbActive={isLatifaQalbActive}
               theme={theme}
               candleMode={candleMode}
               locale={locale}
@@ -1100,6 +1133,27 @@ export default function App() {
                     ? t.sanctuary.silencePhase
                     : `${locale === "ar" ? maqamDef.nameAr : locale === "ur" ? maqamDef.nameUr : maqamDef.nameEn} · ${maqamDef.tonicLabel}`}
                 </span>
+
+                {isLatifaQalbActive && (
+                  <span
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold"
+                    style={{
+                      background: "rgba(242, 193, 78, 0.16)",
+                      border: "1px solid rgba(242, 193, 78, 0.55)",
+                      color: "#F2C14E",
+                    }}
+                  >
+                    <span
+                      className="w-2 h-2 rounded-full"
+                      style={{ background: "#F2C14E", boxShadow: "0 0 8px #F2C14E" }}
+                    />
+                    {locale === "ur"
+                      ? "لطیفۂ قلب · انوارِ زرد · اللّٰهُ / هُوَ"
+                      : locale === "ar"
+                        ? "لطيفة القلب · أنوار زرد · اللّٰهُ / هُوَ"
+                        : "Latifa-e-Qalb · Anwar-e-Zard · Allahu / Hu"}
+                  </span>
+                )}
 
                 {micSnapshot.active && (
                   <span
@@ -1353,6 +1407,12 @@ export default function App() {
               {(
                 [
                   {
+                    id: "muraqabah" as DockTab,
+                    label: t.tabs.muraqabah,
+                    icon: <Heart className="w-3.5 h-3.5" />,
+                    badge: isLatifaQalbActive ? "زرد" : "قلب",
+                  },
+                  {
                     id: "journeys" as DockTab,
                     label: t.tabs.journeys,
                     icon: <Compass className="w-3.5 h-3.5" />,
@@ -1415,6 +1475,14 @@ export default function App() {
                 );
               })}
             </div>
+
+            {dockTab === "muraqabah" && (
+              <MuraqabahView
+                locale={locale}
+                isLatifaQalbActive={isLatifaQalbActive}
+                onStartMuraqabah={handleStartMuraqabahPractice}
+              />
+            )}
 
             {dockTab === "journeys" && (
               <JourneysView

@@ -16,6 +16,7 @@ interface AstrolabeCanvasProps {
   dhikrTarget: number;
   progressPct: number;
   silentStillness: boolean;
+  latifaQalbActive?: boolean;
   theme: "khanqah" | "parchment";
   candleMode: boolean;
   locale: Locale;
@@ -36,6 +37,7 @@ export const AstrolabeCanvas: React.FC<AstrolabeCanvasProps> = ({
   dhikrTarget,
   progressPct,
   silentStillness,
+  latifaQalbActive = false,
   theme,
   candleMode,
   locale,
@@ -60,6 +62,7 @@ export const AstrolabeCanvas: React.FC<AstrolabeCanvasProps> = ({
     dhikrTarget,
     progressPct,
     silentStillness,
+    latifaQalbActive,
     theme,
     candleMode,
     locale,
@@ -78,6 +81,7 @@ export const AstrolabeCanvas: React.FC<AstrolabeCanvasProps> = ({
       dhikrTarget,
       progressPct,
       silentStillness,
+      latifaQalbActive,
       theme,
       candleMode,
       locale,
@@ -94,6 +98,7 @@ export const AstrolabeCanvas: React.FC<AstrolabeCanvasProps> = ({
     dhikrTarget,
     progressPct,
     silentStillness,
+    latifaQalbActive,
     theme,
     candleMode,
     locale,
@@ -172,8 +177,21 @@ export const AstrolabeCanvas: React.FC<AstrolabeCanvasProps> = ({
       ctx.clearRect(0, 0, w, h);
 
       const isLight = p.theme === "parchment" && !p.candleMode;
-      const goldRGB = isLight ? "154, 108, 34" : "217, 168, 91";
-      const jadeRGB = isLight ? "27, 107, 92" : "59, 156, 138";
+      // Radiant golden-yellow (Anwar-e-Zard) when Latifa-e-Qalb Muraqabah is active
+      const goldRGB = p.latifaQalbActive
+        ? isLight
+          ? "184, 130, 18"
+          : "242, 193, 78"
+        : isLight
+          ? "154, 108, 34"
+          : "217, 168, 91";
+      const jadeRGB = p.latifaQalbActive
+        ? isLight
+          ? "166, 118, 22"
+          : "235, 184, 58"
+        : isLight
+          ? "27, 107, 92"
+          : "59, 156, 138";
       const inkMain = isLight ? "#1F170F" : "#F5ECD8";
       const inkSub = isLight ? "rgba(74, 60, 44, 0.85)" : "rgba(203, 189, 163, 0.85)";
 
@@ -339,14 +357,18 @@ export const AstrolabeCanvas: React.FC<AstrolabeCanvasProps> = ({
           1.6
         );
 
-        // Inner breathing sanctuary circle
-        const innerR = R * (0.44 + easedBreath * 0.24);
+        // Inner breathing sanctuary circle (pulses gently with golden Anwar-e-Zard on exhale Zarb-e-Qalb)
+        const zarbPulse =
+          p.latifaQalbActive && phaseKind === "exhale" && !p.silentStillness
+            ? Math.sin((1 - breathNorm) * Math.PI) * 0.22
+            : 0;
+        const innerR = R * (0.44 + easedBreath * 0.24 + zarbPulse * 0.14);
         ctx.beginPath();
         ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${jadeRGB}, ${isLight ? 0.08 : 0.11})`;
+        ctx.fillStyle = `rgba(${jadeRGB}, ${(isLight ? 0.08 : 0.12) + zarbPulse * 0.55})`;
         ctx.fill();
-        ctx.strokeStyle = `rgba(${jadeRGB}, 0.52)`;
-        ctx.lineWidth = 1.25;
+        ctx.strokeStyle = `rgba(${jadeRGB}, ${0.52 + zarbPulse})`;
+        ctx.lineWidth = p.latifaQalbActive ? 1.7 : 1.25;
         ctx.stroke();
 
         // Calligraphy & Breath Readout

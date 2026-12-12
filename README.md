@@ -60,6 +60,7 @@ Classical Islamic civilization never split **contemplative stillness** (*khalwah
 
 | Pillar | What's Inside |
 | --- | --- |
+| **Muraqabah & Lataif (`1۔ لطیفۂ قلب`)** | Full illuminated **Latifa-e-Qalb** treatise in original Urdu Nastaliq (plus EN & AR), geometric Lataif heart-locus diagram, golden-yellow (*Anwar-e-Zard*) exhale *Zarb-e-Qalb* pulse on the Astrolabe, 5-step *Tashahhud* + `اللّٰهُ / هُوَ` guide, and 17m guided retreat. |
 | **Sacred Astrolabe & Rub el Hizb (*۞*) Canvas** | Live brass celestial astrolabe with 72 degree ticks, counter-rotating 8-pointed Rub el Hizb **Breath Mandala** (`اللّٰهُ / هُوَ`), interactive **33-Bead Tasbih Ring**, and **Sama' Wave**. |
 | **Khalwah & Pure Silence (*Sukun*)** | Continuous Tanpura + Airy Ney drone with a configurable **Pure Silence Tail** (`Off / 5m / 10m / 15m`) that dissolves audio over 4.5s into complete silence and closes with a single soft bell. |
 | **Three Illuminated Palettes** | **Khanqah Night** (smoked walnut & antique gold), **Samarkand Parchment** (warm cream illuminated folio & sepia ink), and **Candle Khalwah (`F`)** (ultra-dim nocturnal ember retreat). |
