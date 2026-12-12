@@ -289,8 +289,19 @@ export const MuraqabahView: React.FC<MuraqabahViewProps> = ({
         <article className="lg:col-span-8 rounded-2xl p-5 sm:p-6 folio-tile space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Heart className="w-4 h-4" style={{ color: "#F2C14E" }} aria-hidden="true" />
-              <h3 className="font-serif text-lg font-bold" style={{ color: "var(--ink-primary)" }}>
+              <Heart className="w-4 h-4 shrink-0" style={{ color: "#F2C14E" }} aria-hidden="true" />
+              <h3
+                dir={isReaderRtl ? "rtl" : "ltr"}
+                lang={readerLang}
+                className={
+                  readerLang === "ur"
+                    ? "font-urdu text-lg font-bold leading-loose"
+                    : readerLang === "ar"
+                      ? "font-arabic text-xl font-bold"
+                      : "font-serif text-lg font-bold"
+                }
+                style={{ color: "var(--ink-primary)" }}
+              >
                 {readerLang === "ur"
                   ? "۱۔ لطیفۂ قلب کی حقیقت اور تزکیہ"
                   : readerLang === "ar"
@@ -353,9 +364,24 @@ export const MuraqabahView: React.FC<MuraqabahViewProps> = ({
           </div>
 
           {/* Seven Fruits of Reforming the Qalb */}
-          <div className="pt-3 space-y-2" style={{ borderTop: "1px solid var(--border-hairline)" }}>
-            <span className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--gold)" }}>
-              {readerLang === "ur" ? "اصلاحِ قلب کے ثمرات" : "Fruits of Illuminating the Qalb"}
+          <div
+            dir={isReaderRtl ? "rtl" : "ltr"}
+            className="pt-3 space-y-2"
+            style={{ borderTop: "1px solid var(--border-hairline)" }}
+          >
+            <span
+              className={`block font-semibold ${
+                readerLang === "ur"
+                  ? "font-urdu text-sm leading-loose"
+                  : "text-[11px] uppercase tracking-wider"
+              }`}
+              style={{ color: "var(--gold)" }}
+            >
+              {readerLang === "ur"
+                ? "اصلاحِ قلب کے ثمرات"
+                : readerLang === "ar"
+                  ? "ثمرات إصلاح القلب"
+                  : "Fruits of Illuminating the Qalb"}
             </span>
             <div className="flex flex-wrap gap-1.5">
               {(readerLang === "ur" ? practice.virtuesUr : practice.virtuesEn).map((v) => (
