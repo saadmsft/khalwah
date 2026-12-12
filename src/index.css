@@ -1,0 +1,235 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =====================================================================
+   KHALWAH (خلوة) — Illuminated Sufi Manuscript & Khanqah Design System
+   Three serene palettes:
+     1) Khanqah Night (deep obsidian-walnut, burnished gold & jade)
+     2) Samarkand Parchment (warm illuminated cream paper, sepia ink & gold)
+     3) Candlelit Muraqabah (ultra-dim nocturnal ember sanctuary)
+   ===================================================================== */
+
+:root,
+[data-theme="khanqah"] {
+  --bg-page: #0c0a08;
+  --bg-card: rgba(23, 19, 14, 0.86);
+  --bg-card-elevated: rgba(31, 25, 18, 0.92);
+  --bg-subtle: rgba(217, 168, 91, 0.06);
+  --bg-subtle-hover: rgba(217, 168, 91, 0.12);
+  --bg-input: rgba(11, 9, 7, 0.72);
+  --border-hairline: rgba(217, 168, 91, 0.19);
+  --border-strong: rgba(217, 168, 91, 0.44);
+  --ink-primary: #f5ecd8;
+  --ink-secondary: #cbbda3;
+  --ink-muted: #988970;
+  --gold: #d9a85b;
+  --gold-bright: #ebc37c;
+  --gold-ink: #1a1207;
+  --jade: #3b9c8a;
+  --jade-soft: rgba(59, 156, 138, 0.16);
+  --rose-earth: #c46d5b;
+  --shadow-card: 0 22px 54px -26px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(235, 195, 124, 0.12);
+  --pattern-opacity: 0.04;
+}
+
+[data-theme="parchment"] {
+  --bg-page: #f3ece0;
+  --bg-card: rgba(251, 247, 238, 0.92);
+  --bg-card-elevated: #fdfaf3;
+  --bg-subtle: rgba(142, 99, 32, 0.065);
+  --bg-subtle-hover: rgba(142, 99, 32, 0.13);
+  --bg-input: rgba(242, 234, 219, 0.85);
+  --border-hairline: rgba(142, 99, 32, 0.24);
+  --border-strong: rgba(142, 99, 32, 0.56);
+  --ink-primary: #1f170f;
+  --ink-secondary: #4a3c2c;
+  --ink-muted: #705f4a;
+  --gold: #9a6c22;
+  --gold-bright: #7a5212;
+  --gold-ink: #fcf8ef;
+  --jade: #1b6b5c;
+  --jade-soft: rgba(27, 107, 92, 0.12);
+  --rose-earth: #9e4535;
+  --shadow-card: 0 18px 44px -24px rgba(59, 41, 18, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --pattern-opacity: 0.055;
+}
+
+[data-candle="true"] {
+  --bg-page: #050403;
+  --bg-card: rgba(14, 11, 8, 0.84);
+  --bg-card-elevated: rgba(18, 14, 10, 0.9);
+  --bg-subtle: rgba(205, 145, 62, 0.06);
+  --bg-subtle-hover: rgba(205, 145, 62, 0.12);
+  --border-hairline: rgba(205, 145, 62, 0.16);
+  --border-strong: rgba(217, 168, 91, 0.36);
+  --ink-primary: #ede0c6;
+  --ink-secondary: #b5a384;
+  --ink-muted: #7d6d55;
+  --gold: #cf9745;
+  --gold-bright: #e0af60;
+  --gold-ink: #120c04;
+  --jade: #2b7b6c;
+  --pattern-opacity: 0.022;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background-color: var(--bg-page);
+    color: var(--ink-primary);
+    font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, sans-serif;
+    transition: background-color 600ms ease, color 400ms ease;
+    overflow-x: hidden;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+}
+
+/* Native Arabic & Pakistani Urdu Nastaliq typography */
+html[lang="ar"] body {
+  font-family: "IBM Plex Sans Arabic", "Amiri", sans-serif;
+}
+
+html[lang="ur"] body {
+  font-family: "Noto Nastaliq Urdu", "Amiri", serif;
+  line-height: 2;
+}
+
+.ltr-mono {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle embossed Seljuk / Rub el Hizb geometric lattice backdrop */
+.sufi-lattice-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23C99746' stroke-width='0.8'%3E%3Crect x='26' y='26' width='44' height='44'/%3E%3Crect x='26' y='26' width='44' height='44' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='8'/%3E%3Cpath d='M0 48H18M78 48H96M48 0V18M48 78V96'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
+  opacity: var(--pattern-opacity);
+}
+
+/* Illuminated Folio / Manuscript Card */
+.folio-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.folio-tile {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+
+.folio-tile:hover {
+  background: var(--bg-subtle-hover);
+  border-color: var(--border-strong);
+}
+
+.folio-tile-active {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--gold) 20%, transparent),
+    color-mix(in srgb, var(--jade) 10%, transparent)
+  );
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 10px 28px -16px rgba(217, 168, 91, 0.45);
+}
+
+.btn-gilded {
+  background: linear-gradient(135deg, var(--gold) 0%, color-mix(in srgb, var(--gold) 78%, #8f5c1a) 100%);
+  color: var(--gold-ink);
+  box-shadow: 0 10px 28px -10px rgba(217, 168, 91, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  transition: filter 180ms ease, transform 180ms ease;
+}
+
+.btn-gilded:hover {
+  filter: brightness(1.07);
+}
+
+.btn-gilded:active {
+  transform: scale(0.98);
+}
+
+/* Bespoke Burnished Brass Range Slider */
+input[type="range"].sufi-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--border-hairline);
+  cursor: pointer;
+}
+
+input[type="range"].sufi-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  border: 2px solid var(--bg-page);
+  box-shadow: 0 0 10px rgba(217, 168, 91, 0.55);
+  transition: transform 150ms ease;
+}
+
+input[type="range"].sufi-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}
+
+input[type="range"].sufi-slider::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  border: 2px solid var(--bg-page);
+  box-shadow: 0 0 10px rgba(217, 168, 91, 0.55);
+}
+
+@keyframes lanternBreath {
+  0%, 100% {
+    opacity: 0.28;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  50% {
+    opacity: 0.48;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+}
+
+.animate-lantern {
+  animation: lanternBreath 10s ease-in-out infinite;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-hairline);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
