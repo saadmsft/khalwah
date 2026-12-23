@@ -925,14 +925,6 @@ export interface JourneyStage {
   guidance: string;
 }
 
-export interface MuraqabahStep {
-  number: number;
-  titleEn: string;
-  titleAr: string;
-  detailEn: string;
-  detailAr: string;
-}
-
 export interface MuraqabahPractice {
   id: string;
   orderLabel: string;
@@ -952,17 +944,9 @@ export interface MuraqabahPractice {
   postureUr: string;
   postureEn: string;
   postureAr: string;
-  aphorismArabic: string;
-  aphorismGlossEn: string;
-  coupletPersian: string;
-  coupletGlossEn: string;
-  virtuesUr: string[];
-  virtuesEn: string[];
-  discourseUr: string[];
-  methodUr: string;
-  discourseEn: string[];
-  discourseAr: string[];
-  steps: MuraqabahStep[];
+  aboutUr: string[];
+  aboutEn: string[];
+  aboutAr: string[];
   journeyId: string;
   pairedMaqam: MaqamId;
   pairedBreathId: string;
@@ -989,69 +973,17 @@ export const MURAQABAH_PRACTICES: MuraqabahPractice[] = [
     postureUr: "تشہد / اتحیات کی نشست",
     postureEn: "Tashahhud (Attahiyyat) seated posture",
     postureAr: "جلسة التشهّد (التحيات)",
-    aphorismArabic: "اِقْرَارٌ بِاللِّسَانِ وَ تَصْدِیْقٌ بِالْقَلْب",
-    aphorismGlossEn: "Affirmation upon the tongue, and living verification within the heart.",
-    coupletPersian: "چوں بصاحب دل رسی گوہر شوی",
-    coupletGlossEn: "When you reach a person of heart (Sahib-e-Dil), you yourself become a pearl.",
-    virtuesUr: ["یقین", "تسلیم و رضا", "صبر و شکر", "اطمینان و سکون", "توکّل", "اخلاص", "تقویٰ"],
-    virtuesEn: ["Yaqin (Certainty)", "Taslim & Rida", "Sabr & Shukr", "Itminan & Sukun", "Tawakkul", "Ikhlas", "Taqwa"],
-    // The user-supplied source text, word for word. Do not edit.
-    discourseUr: [
-      "یہ دِل کے اندر ایک لطیفہ ربانی ہے۔ قلب اپنی لطافتوں کی وجہ سے بے حد وسیع ہے۔ اللہ کا نُور جو آسمانوں اور زمینوں میں نہیں سما سکتا وہ مومن کے قلب میں سما جاتا ہے۔ الفاظ زبان پر ہوتے ہیں لیکن ان کا اصلی جوہر یعنی کیفیت قلب میں ہوتی ہے۔ یہی تصدیق قلب کہلاتی ہے اقْرَارٌ بِاللِّسَانِ وَ تَصْدِیْقٌ بِالْقَلْب",
-      "کیفیات ایک قلب سے دوسرے قلب میں نفوذ کرتی ہیں۔ جس طرح سرورِ کونین ﷺ کی صحبت نے ایمان والوں کو شرفِ صحابیت سے نوازا، اسی طرح آج بھی شیخ کی صحبت سے عملی زندگی کی اصلاح، محبتِ الٰہی اور عشق رسول ﷺ جیسی نعمتیں حاصل کی جا سکتی ہیں۔ چوں بصاحب دل رسی گوہر شوی",
-      "اس لطیفہ پر فیض حضرت آدم علیہ السلام سے آتا ہے۔ اس کے انوارات کا رنگ زرد ہوتا ہے۔ یہی لطیفہ انسانی اعمال پر حکومت کرتا ہے۔اسی میں خواہشات پیدا ہوتی ہیں اور آرزوئیں بنتی ہیں جن کی تکمیل کے احکامات دماغ کو جاتے ہیں اور وہ پورے بدن کو ان کی تکمیل پر لگا دیتا ہے۔",
-      "تزکیہ کی ابتدا اور انتہا سب قلب کی اصلاح پر موقوف ہے۔ اللہ تعالیٰ پر یقین، تسلیم و رضا کی کیفیت، صبر و شکر کے جذبے، اطمینان و سکون، توکّل، اخلاص اور تقویٰ سبھی کا دارومدار قلب کی اصلاح پر ہوتا ہے۔",
+    aboutUr: [
+      "نقشبندی مجددی سلسلے میں قلب لطائف میں پہلا لطیفہ ہے، یعنی باطنی ادراک کے مراکز میں سے پہلا۔ اس سلسلے کے مشائخ عموماً اس کا مقام سینے کے بائیں جانب بتاتے ہیں اور اسے سنہرے نور اور حضرت آدم علیہ السلام سے منسوب کرتے ہیں۔ مختلف سلسلوں اور مشائخ کے ہاں تفصیل مختلف ہو سکتی ہے۔",
+      "یہ ایک سادہ تعارف ہے۔ روایتاً لطائف کا مراقبہ کسی اہل شیخ سے سیکھا جاتا ہے۔",
     ],
-    methodUr:
-      "قلب کو روشن کرنے کا طریقہ : جس طرح تشہد میں اتحیات میں بیٹھتے ہیں اس طرح بیٹھ جائیں آنکھیں بند کر لیں دائیں بائیں کا خیال چھوڑ دیں پوری توجہ قلب پر مرکوز کریں قلب کس جگہ پر ہے اپنے سینے میں اِس جگہ کا خیال کر کے سانس اندر کھینچیں اور خیال کریں کے لفظ اللہ سانس کے ساتھ قلب میں چلا گیا اور سانس خارج کریں تو خیال کریں کے لفظ ھو خارج ہوا اور اللہ کی چوٹ لگے قلب پر۔۔ اللہ ھو کا ذکر کرنا ہے سانس اندر جائے تو اللہ سانس باہر آئے تو ھو ۔۔",
-    discourseEn: [
-      "Latifa-e-Qalb is a divine subtlety (Latifa-e-Rabbani) nested within the heart. Through its spiritual subtleties, the Qalb is immeasurably vast: the Divine Light (Noor) that neither the heavens nor the earth can contain finds room within the heart of a believer. Words reside upon the tongue, yet their true living essence — kaifiyat — dwells in the heart. This is Tasdiq bil-Qalb: affirmation by the tongue and verification by the heart.",
-      "Spiritual states permeate directly from one heart into another. Just as the blessed company (suhbat) of Prophet Muhammad ﷺ elevated the believers to the honor of companionship, keeping the company of a realized guide (Sahib-e-Dil) continues to refine practical character and awaken Divine love and love of the Messenger ﷺ.",
-      "The spiritual stream (faiz) upon this Latifa descends under Prophet Adam (peace be upon him), and the radiance of its lights (anwar) is golden-yellow (zard). This Latifa governs human action: aspirations and desires originate here, sending directives to the mind which then mobilizes the entire body.",
-      "Both the beginning and the culmination of purification (tazkiyah) rest upon reforming the Qalb. Certainty in Allah, surrender and contentment, patience and gratitude, serene tranquility, reliance, sincerity, and taqwa all blossom from an awakened heart.",
+    aboutEn: [
+      "In the Naqshbandi-Mujaddidi tradition, the heart (qalb) is the first of the lata’if, the subtle centres of inner awareness. Teachers of this path usually place it at the left side of the chest, and associate it with a golden light and with Prophet Adam, peace be upon him. Descriptions differ between orders and teachers.",
+      "This is a simple introduction. Traditionally, muraqabah of the lata’if is learned from a qualified teacher.",
     ],
-    discourseAr: [
-      "لطيفة القلب لطيفةٌ ربانيةٌ مودعةٌ في باطن القلب، وهي بلطائفها بالغةُ السَّعة؛ فنورُ الله الذي لا تسعه السماواتُ والأرض يسعه قلبُ المؤمن. الألفاظ تجري على اللسان، أما جوهرها الحيّ وكيفيّتها ففي القلب — وذلك هو التصديق القلبي: «إقرارٌ باللسان وتصديقٌ بالقلب».",
-      "تسري الكيفيات من قلبٍ إلى قلب؛ فكما أشرقت صحبةُ سيّد الكونين ﷺ على المؤمنين بشرف الصحبة، فكذلك تُورث صحبةُ أهل القلوب إصلاحَ العمل ومحبّةَ الله وعشقَ رسوله ﷺ.",
-      "يفيض على هذه اللطيفة فيضُ سيّدنا آدم عليه السلام، ولونُ أنوارها أصفرُ ذهبيّ (زرد). وهي اللطيفة الحاكمة على أعمال الإنسان؛ إذ تنبعث فيها الإرادات والرغبات فتبعث أوامرها إلى الدماغ فيسخّر البدن كلّه لتحقيقها.",
-      "بداية التزكية ونهايتها موقوفةٌ على إصلاح القلب؛ فعليه يقوم اليقين بالله، والتسليم والرضا، والصبر والشكر، والاطمئنان والسكينة، والتوكّل، والإخلاص، والتقوى.",
-    ],
-    steps: [
-      {
-        number: 1,
-        titleEn: "Tashahhud Posture",
-        titleAr: "جلسة التشهّد",
-        detailEn: "Sit calmly with reverent composure just as in the Tashahhud (Attahiyyat) posture of prayer.",
-        detailAr: "اجلس بأدب وسكينة كما تجلس في التشهّد (التحيات) في الصلاة.",
-      },
-      {
-        number: 2,
-        titleEn: "Close the Eyes & Release Distractions",
-        titleAr: "إغماض العينين والتخلية",
-        detailEn: "Gently close your eyes and release all wandering thoughts to the right and left.",
-        detailAr: "أغمض عينيك برفق واترك كل الخواطر يميناً وشمالاً.",
-      },
-      {
-        number: 3,
-        titleEn: "Focus Entirely Upon the Qalb",
-        titleAr: "جمع التوجّه على موضع القلب",
-        detailEn: "Gather your full attention onto the place of the heart in your chest.",
-        detailAr: "ركّز كامل توجّهك على موضع القلب في صدرك.",
-      },
-      {
-        number: 4,
-        titleEn: "Inhale: Draw 'Allah' Into the Heart",
-        titleAr: "الشهيق: إدخال لفظ «اللّٰهُ» إلى القلب",
-        detailEn: "Draw a slow, unhurried breath inward and envision the sacred Name 'Allah' descending with the breath directly into the Qalb.",
-        detailAr: "استنشق النَّفَس بهدوء وتصوّر أن لفظ الجلالة «اللّٰهُ» يدخل مع النَّفَس إلى عمق القلب.",
-      },
-      {
-        number: 5,
-        titleEn: "Exhale: Release 'Hu' & Strike the Heart",
-        titleAr: "الزفير: خروج «هُوَ» وضرب القلب بالذكر",
-        detailEn: "As you exhale, release 'Hu' outward while sensing a gentle spiritual strike (zarb) of 'Allah' imprinting upon the Qalb — Inhale Allah, Exhale Hu.",
-        detailAr: "أخرج النَّفَس وتصوّر خروج «هُوَ» مع وقعٍ لطيف لضرب اسم «اللّٰهُ» على القلب — شهيق «اللّٰهُ»، زفير «هُوَ».",
-      },
+    aboutAr: [
+      "في الطريقة النقشبندية المجددية، القلب أول اللطائف، وهي مراكز الإدراك الباطن. ويجعل مشايخها موضعه عادةً في الجانب الأيسر من الصدر، ويقرنونه بنور ذهبي وبسيدنا آدم عليه السلام. وتختلف الأوصاف بين الطرق والمشايخ.",
+      "هذه مقدمة يسيرة. وقد جرت العادة أن تُؤخذ مراقبة اللطائف عن شيخ مؤهَّل.",
     ],
     journeyId: "latifa-qalb-muraqabah",
     pairedMaqam: "bayati",
@@ -1106,7 +1038,7 @@ export const GUIDED_JOURNEYS: GuidedJourney[] = [
         stems: KHALWAH_PURE_STEMS,
         candleZen: true,
         guidance:
-          "Inhale: draw 'Allah' into the Qalb. Exhale: release 'Hu', and let 'Allah' strike the heart.",
+          "Inhale: draw 'Allah' into the Qalb. Exhale: release 'Hu'. Keep the remembrance silent.",
       },
       {
         id: "lq3",

@@ -32,7 +32,7 @@ const LataifLocusDiagram: React.FC<{ lightHex: string; locale: Locale }> = ({
       style={{ color: "var(--gold)" }}
     >
       {locale === "ur"
-        ? "مقامِ لطیفۂ قلب"
+        ? "مقامِ لطیفۂ قلب"
         : locale === "ar"
           ? "موضع لطيفة القلب"
           : "Locus of Latifa-e-Qalb"}
@@ -126,19 +126,17 @@ export const MuraqabahView: React.FC<MuraqabahViewProps> = ({
   isLatifaQalbActive,
   onStartMuraqabah,
 }) => {
-  // Default to original Urdu text when user is in Urdu or wants the authentic original reading,
-  // with 1-tap switch between اردو اصل متن / English / العربية.
   const [readerLang, setReaderLang] = useState<ReaderLang>(
-    locale === "ar" ? "ar" : "ur"
+    locale
   );
   const practice = MURAQABAH_PRACTICES[0];
 
   const paragraphs =
     readerLang === "ur"
-      ? practice.discourseUr
+      ? practice.aboutUr
       : readerLang === "ar"
-        ? practice.discourseAr
-        : practice.discourseEn;
+        ? practice.aboutAr
+        : practice.aboutEn;
 
   const isReaderRtl = readerLang !== "en";
 
@@ -146,13 +144,13 @@ export const MuraqabahView: React.FC<MuraqabahViewProps> = ({
     <div className="space-y-6">
       <IlluminatedBanner
         image="art/latifa-qalb.jpg"
-        arabicKicker="١۔ لطیفۂ قلب · مراقبہ و تزکیہ"
+        arabicKicker="١۔ لطیفۂ قلب · مراقبہ و تزکیہ"
         title={
           locale === "ur"
-            ? "۱۔ لطیفۂ قلب — مراقبہ اور قلب کو روشن کرنے کا طریقہ"
+            ? "لطیفۂ قلب کا مراقبہ"
             : locale === "ar"
-              ? "١. لطيفة القلب — المراقبة وتنوير القلب"
-              : "1. Latifa-e-Qalb — Muraqabah & Illuminating the Heart"
+              ? "مراقبة لطيفة القلب"
+              : "Latifa-e-Qalb: Muraqabah of the Heart"
         }
         subtitle={
           locale === "ur"
@@ -168,7 +166,7 @@ export const MuraqabahView: React.FC<MuraqabahViewProps> = ({
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
         {[
           {
-            label: locale === "ur" ? "سلسلۂ فیض" : locale === "ar" ? "الفيض" : "Spiritual Stream (Faiz)",
+            label: locale === "ur" ? "سلسلۂ فیض" : locale === "ar" ? "الفيض" : "Spiritual Stream (Faiz)",
             value: locale === "ur" ? practice.faizUr : locale === "ar" ? practice.faizAr : practice.faizEn,
             dot: null as string | null,
           },
@@ -211,51 +209,7 @@ export const MuraqabahView: React.FC<MuraqabahViewProps> = ({
         ))}
       </div>
 
-      {/* CALLIGRAPHIC APHORISM & PERSIAN COUPLET MEDALLIONS */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-        <div
-          className="rounded-2xl p-4 text-center space-y-1.5"
-          style={{
-            background:
-              "linear-gradient(145deg, color-mix(in srgb, #F2C14E 12%, var(--bg-card)), var(--bg-card))",
-            border: "1px solid var(--border-strong)",
-          }}
-        >
-          <p
-            lang="ar"
-            dir="rtl"
-            className="font-arabic text-xl sm:text-2xl font-bold leading-relaxed"
-            style={{ color: "#F2C14E" }}
-          >
-            {practice.aphorismArabic}
-          </p>
-          <p className="font-serif italic text-xs" style={{ color: "var(--ink-secondary)" }}>
-            {practice.aphorismGlossEn}
-          </p>
-        </div>
-
-        <div
-          className="rounded-2xl p-4 text-center space-y-1.5"
-          style={{
-            background: "var(--bg-subtle)",
-            border: "1px solid var(--border-hairline)",
-          }}
-        >
-          <p
-            lang="fa"
-            dir="rtl"
-            className="font-urdu text-xl sm:text-2xl leading-loose"
-            style={{ color: "var(--gold-bright)" }}
-          >
-            چوں بصاحب دل رسی گوہر شوی
-          </p>
-          <p className="font-serif italic text-xs" style={{ color: "var(--ink-secondary)" }}>
-            “{practice.coupletGlossEn}”
-          </p>
-        </div>
-      </div>
-
-      {/* MAIN DISCOURSE FOLIO + CHEST LOCUS DIAGRAM */}
+      {/* INTRODUCTION + CHEST LOCUS DIAGRAM */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         <article className="lg:col-span-8 rounded-2xl p-5 sm:p-6 folio-tile space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -274,14 +228,14 @@ export const MuraqabahView: React.FC<MuraqabahViewProps> = ({
                 style={{ color: "var(--ink-primary)" }}
               >
                 {readerLang === "ur"
-                  ? "۱۔ لطیفۂ قلب کی حقیقت اور تزکیہ"
+                  ? "اس مشق کے بارے میں"
                   : readerLang === "ar"
-                    ? "١. حقيقة لطيفة القلب والتزكية"
-                    : "1. Reality of Latifa-e-Qalb & Purification"}
+                    ? "عن هذه الممارسة"
+                    : "About this practice"}
               </h3>
             </div>
 
-            {/* Language Switcher for the Discourse (Original Urdu default + EN + AR) */}
+            {/* Language Switcher for the Discourse */}
             <div
               dir="ltr"
               className="inline-flex items-center p-0.5 rounded-full"
@@ -292,7 +246,7 @@ export const MuraqabahView: React.FC<MuraqabahViewProps> = ({
             >
               {(
                 [
-                  ["ur", "اردو (اصل)"],
+                  ["ur", "اردو"],
                   ["en", "English"],
                   ["ar", "العربية"],
                 ] as [ReaderLang, string][]
@@ -334,40 +288,6 @@ export const MuraqabahView: React.FC<MuraqabahViewProps> = ({
             ))}
           </div>
 
-          {/* Seven Fruits of Reforming the Qalb */}
-          <div
-            dir={isReaderRtl ? "rtl" : "ltr"}
-            className="pt-3 space-y-2"
-            style={{ borderTop: "1px solid var(--border-hairline)" }}
-          >
-            <span
-              className={`block font-semibold ${
-                readerLang === "ur"
-                  ? "font-urdu text-sm leading-loose"
-                  : "text-[11px] uppercase tracking-wider"
-              }`}
-              style={{ color: "var(--gold)" }}
-            >
-              {readerLang === "ur"
-                ? "اصلاحِ قلب کے ثمرات"
-                : readerLang === "ar"
-                  ? "ثمرات إصلاح القلب"
-                  : "Fruits of Illuminating the Qalb"}
-            </span>
-            <div className="flex flex-wrap gap-1.5">
-              {(readerLang === "ur" ? practice.virtuesUr : practice.virtuesEn).map((v) => (
-                <span
-                  key={v}
-                  className={`px-3 py-1 rounded-full text-xs font-medium ${
-                    readerLang === "ur" ? "font-urdu leading-relaxed" : ""
-                  }`}
-                  style={{ background: "var(--jade-soft)", color: "var(--jade)" }}
-                >
-                  {v}
-                </span>
-              ))}
-            </div>
-          </div>
         </article>
 
         {/* Right Sidebar: Geometric Chest Locus Diagram + Direct Launch CTA */}
@@ -405,7 +325,7 @@ export const MuraqabahView: React.FC<MuraqabahViewProps> = ({
               >
                 <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
                 {locale === "ur"
-                  ? "مراقبہ لطیفۂ قلب شروع کریں (17m)"
+                  ? "مراقبہ لطیفۂ قلب شروع کریں (17m)"
                   : locale === "ar"
                     ? "ابدأ المراقبة (17 دقيقة)"
                     : "Begin Guided Muraqabah (17m)"}
@@ -431,14 +351,14 @@ export const MuraqabahView: React.FC<MuraqabahViewProps> = ({
       <ManuscriptRule
         label={
           readerLang === "ur"
-            ? "قلب کو روشن کرنے کا طریقہ"
+            ? "سانس اور ذکر"
             : readerLang === "ar"
-              ? "طريقة تنوير القلب"
-              : "Method of Illuminating the Heart"
+              ? "النفَس والذكر"
+              : "Breath and remembrance"
         }
       />
 
-      {/* INTERACTIVE 5-STEP PRACTICE METHOD + BREATH VISUALIZER */}
+      {/* BREATH RHYTHM */}
       <div className="space-y-4">
         {/* Visual Inhale Allahu / Exhale Hu Rhythm Strip */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -456,8 +376,8 @@ export const MuraqabahView: React.FC<MuraqabahViewProps> = ({
               </span>
               <p className="text-xs mt-1" style={{ color: "var(--ink-secondary)" }}>
                 {readerLang === "ur"
-                  ? "خیال کریں کہ لفظ «اللّٰهُ» سانس کے ساتھ قلب میں اتر گیا"
-                  : "Envision 'Allah' entering with the breath straight into the Qalb"}
+                  ? "سانس اندر لیتے ہوئے «اللّٰه» کا خیال کریں"
+                  : "Breathe in with “Allah”"}
               </p>
             </div>
             <span
@@ -480,12 +400,12 @@ export const MuraqabahView: React.FC<MuraqabahViewProps> = ({
             <div>
               <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold" style={{ color: "#F2C14E" }}>
                 <Heart className="w-3.5 h-3.5" />
-                {readerLang === "ur" ? "سانس خارج کریں · ضربِ قلب (5s)" : "Exhale & Zarb-e-Qalb (5s)"}
+                {readerLang === "ur" ? "سانس باہر (5s)" : "Exhale (5s)"}
               </span>
               <p className="text-xs mt-1" style={{ color: "var(--ink-secondary)" }}>
                 {readerLang === "ur"
-                  ? "لفظ «هُوَ» خارج ہو اور «اللّٰهُ» کی چوٹ قلب پر لگے"
-                  : "Release 'Hu' outward as 'Allah' strikes the heart"}
+                  ? "سانس باہر نکالتے ہوئے «هُو» کا خیال کریں"
+                  : "Breathe out with “Hu”"}
               </p>
             </div>
             <span
@@ -498,42 +418,6 @@ export const MuraqabahView: React.FC<MuraqabahViewProps> = ({
             </span>
           </div>
         </div>
-
-        {/* 5 Numbered Steps */}
-        {readerLang === "ur" ? (
-          <p dir="rtl" lang="ur" className="font-urdu text-[16px] leading-[2.35]" style={{ color: "var(--ink-primary)" }}>
-            {practice.methodUr}
-          </p>
-        ) : (
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-2.5">
-          {practice.steps.map((st) => (
-            <div key={st.number} className="rounded-2xl p-3.5 folio-tile space-y-1.5">
-              <div className="flex items-center justify-between">
-                <span
-                  className="ltr-mono text-[11px] font-bold w-6 h-6 rounded-full inline-flex items-center justify-center"
-                  style={{ background: "var(--gold)", color: "var(--gold-ink)" }}
-                >
-                  {st.number}
-                </span>
-              </div>
-              <p
-                dir={isReaderRtl ? "rtl" : "ltr"}
-                className={`text-xs font-bold`}
-                style={{ color: "var(--ink-primary)" }}
-              >
-                {readerLang === "ar" ? st.titleAr : st.titleEn}
-              </p>
-              <p
-                dir={isReaderRtl ? "rtl" : "ltr"}
-                className={`text-[11px] leading-relaxed`}
-                style={{ color: "var(--ink-secondary)" }}
-              >
-                {readerLang === "ar" ? st.detailAr : st.detailEn}
-              </p>
-            </div>
-          ))}
-        </div>
-        )}
       </div>
     </div>
   );
