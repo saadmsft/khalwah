@@ -42,7 +42,7 @@ const LataifLocusDiagram: React.FC<{ lightHex: string; locale: Locale }> = ({
       viewBox="0 0 200 185"
       className="w-44 h-40"
       role="img"
-      aria-label="Geometric diagram of the chest showing Latifa-e-Qalb glowing in golden-yellow light below the left side of the chest"
+      aria-label="Geometric diagram of the chest showing Latifa-e-Qalb in the chest"
     >
       <defs>
         <radialGradient id="qalbGlow" cx="50%" cy="50%" r="50%">
@@ -71,35 +71,6 @@ const LataifLocusDiagram: React.FC<{ lightHex: string; locale: Locale }> = ({
         strokeDasharray="3 4"
         style={{ color: "var(--gold)" }}
       />
-
-      {/* Quiet reference loci for the other subtle centers */}
-      {[
-        [68, 108, "روح"], // Right chest (viewer left = practitioner's right)
-        [100, 62, "اخفیٰ"],
-        [100, 96, "خفی"],
-        [100, 128, "سِرّ"],
-      ].map(([x, y, lbl]) => (
-        <g key={String(lbl)} opacity="0.35">
-          <circle
-            cx={Number(x)}
-            cy={Number(y)}
-            r="3.2"
-            fill="none"
-            stroke="#D9A85B"
-            strokeWidth="1"
-          />
-          <text
-            x={Number(x)}
-            y={Number(y) - 7}
-            textAnchor="middle"
-            fill="#CBBDA3"
-            fontSize="8"
-            fontFamily="Amiri, serif"
-          >
-            {String(lbl)}
-          </text>
-        </g>
-      ))}
 
       {/* Active Glowing Latifa-e-Qalb (practitioner's left chest = viewer's right) */}
       <circle cx="132" cy="112" r="34" fill="url(#qalbGlow)" />
@@ -142,10 +113,10 @@ const LataifLocusDiagram: React.FC<{ lightHex: string; locale: Locale }> = ({
 
     <p className="text-[11px] leading-snug" style={{ color: "var(--ink-secondary)" }}>
       {locale === "ur"
-        ? "بائیں جانب دل کے مقام پر سنہری زرد نور کی توجہ"
+        ? "سینے میں قلب کا مقام · انوار کا رنگ زرد"
         : locale === "ar"
-          ? "الجانب الأيسر من الصدر · أنوار صفراء ذهبية"
-          : "Left side of chest · Golden-Yellow Light (Anwar-e-Zard)"}
+          ? "موضع القلب في الصدر · لون الأنوار أصفر"
+          : "The heart in the chest · Its light is yellow (zard)"}
     </p>
   </div>
 );
@@ -513,8 +484,8 @@ export const MuraqabahView: React.FC<MuraqabahViewProps> = ({
               </span>
               <p className="text-xs mt-1" style={{ color: "var(--ink-secondary)" }}>
                 {readerLang === "ur"
-                  ? "لفظ «هُوَ» خارج ہو اور «اللّٰهُ» کی لطیف چوٹ قلب پر لگے"
-                  : "Release 'Hu' outward as a gentle strike of 'Allah' illuminates the Qalb"}
+                  ? "لفظ «هُوَ» خارج ہو اور «اللّٰهُ» کی چوٹ قلب پر لگے"
+                  : "Release 'Hu' outward as 'Allah' strikes the heart"}
               </p>
             </div>
             <span
@@ -529,6 +500,11 @@ export const MuraqabahView: React.FC<MuraqabahViewProps> = ({
         </div>
 
         {/* 5 Numbered Steps */}
+        {readerLang === "ur" ? (
+          <p dir="rtl" lang="ur" className="font-urdu text-[16px] leading-[2.35]" style={{ color: "var(--ink-primary)" }}>
+            {practice.methodUr}
+          </p>
+        ) : (
         <div className="grid grid-cols-1 md:grid-cols-5 gap-2.5">
           {practice.steps.map((st) => (
             <div key={st.number} className="rounded-2xl p-3.5 folio-tile space-y-1.5">
@@ -542,23 +518,22 @@ export const MuraqabahView: React.FC<MuraqabahViewProps> = ({
               </div>
               <p
                 dir={isReaderRtl ? "rtl" : "ltr"}
-                className={`text-xs font-bold ${readerLang === "ur" ? "font-urdu text-sm leading-loose" : ""}`}
+                className={`text-xs font-bold`}
                 style={{ color: "var(--ink-primary)" }}
               >
-                {readerLang === "ur" ? st.titleUr : readerLang === "ar" ? st.titleAr : st.titleEn}
+                {readerLang === "ar" ? st.titleAr : st.titleEn}
               </p>
               <p
                 dir={isReaderRtl ? "rtl" : "ltr"}
-                className={`text-[11px] ${
-                  readerLang === "ur" ? "font-urdu text-[13px] leading-[2.1]" : "leading-relaxed"
-                }`}
+                className={`text-[11px] leading-relaxed`}
                 style={{ color: "var(--ink-secondary)" }}
               >
-                {readerLang === "ur" ? st.detailUr : readerLang === "ar" ? st.detailAr : st.detailEn}
+                {readerLang === "ar" ? st.detailAr : st.detailEn}
               </p>
             </div>
           ))}
         </div>
+        )}
       </div>
     </div>
   );

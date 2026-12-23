@@ -84,8 +84,14 @@ function loadJson<T>(key: string, fallback: T): T {
   }
 }
 
+function localDay(): string {
+  const d = new Date();
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
 function loadTodayDhikr(): number {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localDay();
   const data = loadJson<{ date: string; total: number }>(STORAGE_DHIKR_KEY, {
     date: today,
     total: 0,
@@ -277,7 +283,7 @@ export default function App() {
       localStorage.setItem(
         STORAGE_DHIKR_KEY,
         JSON.stringify({
-          date: new Date().toISOString().slice(0, 10),
+          date: localDay(),
           total: dhikrTodayTotal,
         })
       );
@@ -489,7 +495,6 @@ export default function App() {
     setRemainingSec(stage.durationMin * 60);
     setElapsedInfiniteSec(0);
     setCanvasMode(stage.mode === "jahri" ? "tasbih" : "breath");
-    if (stage.candleZen) setCandleMode(true);
   }, []);
 
   const handleStartJourney = useCallback(
@@ -499,6 +504,7 @@ export default function App() {
       const first = journey.stages[0];
       if (first) {
         applyJourneyStage(first);
+        setCandleMode(Boolean(first.candleZen));
         engine.playBellChime("soft");
         void engine.start().then(() => setIsPlaying(true));
         showToast(`${journey.nameEn} · Stage 1: ${first.title}`);
@@ -574,7 +580,7 @@ export default function App() {
     lastTickRef.current = Date.now();
     const id = window.setInterval(() => {
       const now = Date.now();
-      const dt = Math.min(2, (now - lastTickRef.current) / 1000);
+      const dt = (now - lastTickRef.current) / 1000;
       lastTickRef.current = now;
 
       if (durationMin === 0 && !journeyRef.current) {
@@ -1622,7 +1628,10 @@ export default function App() {
           className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-wrap items-center justify-between gap-2 text-[11px]"
           style={{ color: "var(--ink-muted)" }}
         >
-          <span>{t.footerLeft}</span>
+          <span>
+            {t.footerLeft} · <a href={`${document.documentElement.dataset.assetPrefix ?? ""}privacy.html`} className="underline">Privacy</a> ·{" "}
+            <a href={`${document.documentElement.dataset.assetPrefix ?? ""}support.html`} className="underline">Support</a>
+          </span>
           <span className="ltr-mono">{t.footerRight}</span>
         </footer>
       )}

@@ -565,17 +565,17 @@ export const DhikrBreathView: React.FC<DhikrBreathViewProps> = ({
         </div>
       </div>
 
-      {/* 7 CLASSICAL & CLINICAL BREATHWORK PROTOCOLS */}
+      {/* BREATHWORK */}
       <div className="pt-4 space-y-3" style={{ borderTop: "1px solid var(--border-hairline)" }}>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <Wind className="w-4 h-4" style={{ color: "var(--gold)" }} aria-hidden="true" />
             <h3 className="font-serif text-lg font-semibold" style={{ color: "var(--ink-primary)" }}>
               {locale === "ar"
-                ? "بروتوكولات التنفّس الصوفي والسريري"
+                ? "تمارين التنفّس"
                 : locale === "ur"
-                  ? "صوفی اور سائنسی تنفس کی مشقیں"
-                  : "Contemplative & Clinical Breathwork"}
+                  ? "سانس کی مشقیں"
+                  : "Breathwork"}
             </h3>
           </div>
 

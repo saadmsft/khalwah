@@ -116,7 +116,7 @@ export const STRINGS: Record<Locale, Strings> = {
       "Let the Maqam drone dissolve gracefully into pure silence (Sukun).",
       "In unhurried stillness, both remembrance and wisdom clarify.",
     ],
-    footerLeft: "Khalwah (خلوة) · 100% Offline Web Audio & Local Vault · Zero Tracking",
+    footerLeft: "Khalwah (خلوة) · Sound made in your browser · Notes stay on this device",
     footerRight: "Space Play · D Bead · F Candle Khalwah · 1–4 Modes",
   },
   ar: {
@@ -166,7 +166,7 @@ export const STRINGS: Record<Locale, Strings> = {
       "دع نغم المقام يذوب ببطء في سكون الصمت التام.",
       "في السكون غير المتعجّل تتّضح الحكمة ويسكن القلب.",
     ],
-    footerLeft: "خلوة — صوتيات محلية دون إنترنت · خزينة ملاحظات خاصة بلا تتبّع",
+    footerLeft: "خلوة — الصوت يُولَّد في متصفحك · وملاحظاتك تبقى على جهازك",
     footerRight: "Space تشغيل · D تسبيح · F خلوة السراج · 1–4 الأوضاع",
   },
   ur: {
@@ -216,7 +216,7 @@ export const STRINGS: Record<Locale, Strings> = {
       "مقام کی دھیمی گونج کو مکمل خاموشی (سکون) میں تحلیل ہونے دیں۔",
       "اسی بے تکلّف خاموشی میں ذکر بھی نکھرتا ہے اور حکمت بھی۔",
     ],
-    footerLeft: "خلوة — مکمل آف لائن ویب آڈیو اور نجی دفترِ محاسبہ",
+    footerLeft: "خلوة — آواز آپ کے براؤزر میں بنتی ہے · تحریریں اسی آلے پر رہتی ہیں",
     footerRight: "Space پلے · D تسبیح · F چراغِ خلوت · 1–4 اوضاع",
   },
 };

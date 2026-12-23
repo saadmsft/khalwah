@@ -93,7 +93,7 @@ export const SANCTUARY_MODES: ModeProfile[] = [
     nameAr: "پاسِ انفاس",
     nameUr: "پاسِ انفاس",
     subtitleEn: "Guarded breath remembrance — 'Allahu' inward, 'Hu' outward",
-    subtitleAr: "ذكر النفس المتناغم — شهيق «اللّٰهُ» وزفير «هُوَ» (0.1 هرتز)",
+    subtitleAr: "ذكر النفس المتناغم — شهيق «اللّٰهُ» وزفير «هُوَ»",
     subtitleUr: "سانس کے ساتھ ذکر — اندر «اللّٰهُ» اور باہر «هُوَ»",
     defaultDurationMin: 15,
     defaultSilenceTailMin: 3,
@@ -279,16 +279,16 @@ export const BREATH_PROTOCOLS: BreathProtocol[] = [
     nameEn: "Pas-e-Anfas (Guarded Breath)",
     nameAr: "پاسِ انفاس · ذكر النفس",
     nameUr: "پاسِ انفاس (سانس کا ذکر)",
-    tag: "5–5 · 0.1 Hz HRV",
+    tag: "5–5",
     description:
-      "Naqshbandi & Chishti breath watchfulness: silently draw 'Allahu' across a smooth 5s inhale and release 'Hu' across a 5s exhale, naturally entraining cardiac HRV to 0.1 Hz.",
+      "Naqshbandi & Chishti breath watchfulness: silently draw 'Allahu' across a smooth 5s inhale and release 'Hu' across a 5s exhale.",
     inhaleSec: 5,
     holdSec: 0,
     exhaleSec: 5,
     restSec: 0,
     inhaleCueArabic: "اللّٰهُ",
     exhaleCueArabic: "هُوَ",
-    citation: "Classical Pas-e-Anfas + Bernardi et al., Circulation (2009)",
+    citation: "Classical Pas-e-Anfas",
     pairedMaqam: "bayati",
   },
   {
@@ -298,7 +298,7 @@ export const BREATH_PROTOCOLS: BreathProtocol[] = [
     nameUr: "دہری سانس (سائیکلک سائی)",
     tag: "2.5+1.5–8 · Release",
     description:
-      "Two gentle nasal inhales (deep fill + brief top-up) followed by one unhurried 8-second release — rapidly quiets sympathetic noise before entering Muraqabah.",
+      "Two gentle nasal inhales (deep fill + brief top-up) followed by one unhurried 8-second release.",
     inhaleSec: 2.5,
     inhale2Sec: 1.5,
     holdSec: 0,
@@ -306,7 +306,7 @@ export const BREATH_PROTOCOLS: BreathProtocol[] = [
     restSec: 0,
     inhaleCueArabic: "شهيق مزدوج",
     exhaleCueArabic: "تخلية وسكينة",
-    citation: "Balban et al., Cell Reports Medicine (2023, Stanford RCT)",
+    citation: "Balban et al., Cell Reports Medicine (2023)",
     pairedMaqam: "saba",
   },
   {
@@ -331,14 +331,14 @@ export const BREATH_PROTOCOLS: BreathProtocol[] = [
     nameEn: "Heart Coherence (5.5–5.5)",
     nameAr: "تناغم القلب 5.5–5.5",
     nameUr: "قلبی ہم آہنگی 5.5–5.5",
-    tag: "5.5/min · Baroreflex",
+    tag: "5.5–5.5",
     description:
-      "Symmetrical 5.5-second respiratory wave synchronizing baroreflex loop, vagal tone, and calm rhythmic tasbih.",
+      "Even, unhurried breaths, a little under six each minute.",
     inhaleSec: 5.5,
     holdSec: 0,
     exhaleSec: 5.5,
     restSec: 0,
-    citation: "Lehrer & Gevirtz, Frontiers in Psychology (2014)",
+    citation: "Paced breathing",
     pairedMaqam: "segah",
   },
   {
@@ -348,12 +348,12 @@ export const BREATH_PROTOCOLS: BreathProtocol[] = [
     nameUr: "شبانہ سکون 4–7–8",
     tag: "4–7–8 · Evening",
     description:
-      "Extended exhale ratio activates the parasympathetic brake for late-night muhasabah and restful surrender.",
+      "A longer hold and slow exhale for the end of the day. Keep it gentle.",
     inhaleSec: 4,
     holdSec: 7,
     exhaleSec: 8,
     restSec: 1,
-    citation: "Extended-Exhale Parasympathetic Regulation",
+    citation: "Extended-exhale breathing",
     pairedMaqam: "nahawand",
   },
   {
@@ -368,7 +368,7 @@ export const BREATH_PROTOCOLS: BreathProtocol[] = [
     holdSec: 4,
     exhaleSec: 4,
     restSec: 4,
-    citation: "Executive Attention & CO₂ Equilibrium",
+    citation: "Box breathing",
     pairedMaqam: "rast",
   },
   {
@@ -681,11 +681,11 @@ export const POLYMATH_BRIEFS: PolymathBrief[] = [
     arabicScholar: "ابن سينا",
     era: "980–1037 CE",
     workTitle: "Al-Qanun fi al-Tibb",
-    domains: ["Clinical Medicine", "Breath, Pulse & Affect"],
+    domains: ["Medicine", "Breath, Pulse & Affect"],
     title: "Listening to the Heart Through Pulse Rhythm",
     mentalModel: "Psychosomatic Coupling",
     insight:
-      "In the Canon of Medicine, Ibn Sina classified over 60 pulse rhythms linked to emotional states and prescribed paced respiration and modal sound as bodily medicine — anticipating modern 0.1 Hz HRV science.",
+      "In the Canon of Medicine, Ibn Sina described how anger, joy, grief and fear each change the pulse, and compared its rhythm to music.",
     contemplationPrompt:
       "Scan your jaw, chest, and breathing cadence right now: what subtle load is your body holding before your thoughts named it?",
     pairedMaqam: "bayati",
@@ -721,7 +721,7 @@ export const POLYMATH_BRIEFS: PolymathBrief[] = [
     title: "Measuring the Horizon From a Single Hilltop",
     mentalModel: "First-Principles Reframing",
     insight:
-      "Standing on a mountain in Nandana (Punjab) with an astrolabe and trigonometry, Al-Biruni measured Earth's radius within 1% — proving that clarity of vantage point outperforms brute force.",
+      "Standing on a mountain in Nandana (Punjab) with an astrolabe and trigonometry, Al-Biruni estimated the size of the Earth — a reminder that a clear vantage point can outperform brute force.",
     contemplationPrompt:
       "Where in your work could one cleaner vantage point replace hours of brute effort?",
     pairedMaqam: "rast",
@@ -927,10 +927,8 @@ export interface JourneyStage {
 
 export interface MuraqabahStep {
   number: number;
-  titleUr: string;
   titleEn: string;
   titleAr: string;
-  detailUr: string;
   detailEn: string;
   detailAr: string;
 }
@@ -961,6 +959,7 @@ export interface MuraqabahPractice {
   virtuesUr: string[];
   virtuesEn: string[];
   discourseUr: string[];
+  methodUr: string;
   discourseEn: string[];
   discourseAr: string[];
   steps: MuraqabahStep[];
@@ -980,13 +979,13 @@ export const MURAQABAH_PRACTICES: MuraqabahPractice[] = [
     faizUr: "حضرت آدم علیہ السلام",
     faizEn: "Prophet Adam (عليه السلام)",
     faizAr: "سيدنا آدم عليه السلام",
-    lightColorUr: "زرد (سنہری نور)",
-    lightColorEn: "Golden-Yellow (Zard)",
-    lightColorAr: "أصفر ذهبي (أنوار زرد)",
+    lightColorUr: "زرد",
+    lightColorEn: "Yellow (Zard)",
+    lightColorAr: "أصفر",
     lightHex: "#F2C14E",
-    locusUr: "بائیں سینے کے نیچے (مقامِ قلب)",
-    locusEn: "Two fingers below the left chest (Qalb)",
-    locusAr: "تحت الثدي الأيسر بإصبعين (موضع القلب)",
+    locusUr: "سینے میں مقامِ قلب",
+    locusEn: "The place of the heart in the chest",
+    locusAr: "موضع القلب في الصدر",
     postureUr: "تشہد / اتحیات کی نشست",
     postureEn: "Tashahhud (Attahiyyat) seated posture",
     postureAr: "جلسة التشهّد (التحيات)",
@@ -996,12 +995,15 @@ export const MURAQABAH_PRACTICES: MuraqabahPractice[] = [
     coupletGlossEn: "When you reach a person of heart (Sahib-e-Dil), you yourself become a pearl.",
     virtuesUr: ["یقین", "تسلیم و رضا", "صبر و شکر", "اطمینان و سکون", "توکّل", "اخلاص", "تقویٰ"],
     virtuesEn: ["Yaqin (Certainty)", "Taslim & Rida", "Sabr & Shukr", "Itminan & Sukun", "Tawakkul", "Ikhlas", "Taqwa"],
+    // The user-supplied source text, word for word. Do not edit.
     discourseUr: [
-      "یہ دِل کے اندر ایک لطیفہ ربانی ہے۔ قلب اپنی لطافتوں کی وجہ سے بے حد وسیع ہے۔ اللہ کا نُور جو آسمانوں اور زمینوں میں نہیں سما سکتا وہ مومن کے قلب میں سما جاتا ہے۔ الفاظ زبان پر ہوتے ہیں لیکن ان کا اصلی جوہر یعنی کیفیت قلب میں ہوتی ہے۔ یہی تصدیق قلب کہلاتی ہے: اقْرَارٌ بِاللِّسَانِ وَ تَصْدِیْقٌ بِالْقَلْب۔",
-      "کیفیات ایک قلب سے دوسرے قلب میں نفوذ کرتی ہیں۔ جس طرح سرورِ کونین ﷺ کی صحبت نے ایمان والوں کو شرفِ صحابیت سے نوازا، اسی طرح آج بھی شیخ کی صحبت سے عملی زندگی کی اصلاح، محبتِ الٰہی اور عشق رسول ﷺ جیسی نعمتیں حاصل کی جا سکتی ہیں۔ «چوں بصاحب دل رسی گوہر شوی»",
-      "اس لطیفہ پر فیض حضرت آدم علیہ السلام سے آتا ہے۔ اس کے انوارات کا رنگ زرد ہوتا ہے۔ یہی لطیفہ انسانی اعمال پر حکومت کرتا ہے؛ اسی میں خواہشات پیدا ہوتی ہیں اور آرزوئیں بنتی ہیں جن کی تکمیل کے احکامات دماغ کو جاتے ہیں اور وہ پورے بدن کو ان کی تکمیل پر لگا دیتا ہے۔",
+      "یہ دِل کے اندر ایک لطیفہ ربانی ہے۔ قلب اپنی لطافتوں کی وجہ سے بے حد وسیع ہے۔ اللہ کا نُور جو آسمانوں اور زمینوں میں نہیں سما سکتا وہ مومن کے قلب میں سما جاتا ہے۔ الفاظ زبان پر ہوتے ہیں لیکن ان کا اصلی جوہر یعنی کیفیت قلب میں ہوتی ہے۔ یہی تصدیق قلب کہلاتی ہے اقْرَارٌ بِاللِّسَانِ وَ تَصْدِیْقٌ بِالْقَلْب",
+      "کیفیات ایک قلب سے دوسرے قلب میں نفوذ کرتی ہیں۔ جس طرح سرورِ کونین ﷺ کی صحبت نے ایمان والوں کو شرفِ صحابیت سے نوازا، اسی طرح آج بھی شیخ کی صحبت سے عملی زندگی کی اصلاح، محبتِ الٰہی اور عشق رسول ﷺ جیسی نعمتیں حاصل کی جا سکتی ہیں۔ چوں بصاحب دل رسی گوہر شوی",
+      "اس لطیفہ پر فیض حضرت آدم علیہ السلام سے آتا ہے۔ اس کے انوارات کا رنگ زرد ہوتا ہے۔ یہی لطیفہ انسانی اعمال پر حکومت کرتا ہے۔اسی میں خواہشات پیدا ہوتی ہیں اور آرزوئیں بنتی ہیں جن کی تکمیل کے احکامات دماغ کو جاتے ہیں اور وہ پورے بدن کو ان کی تکمیل پر لگا دیتا ہے۔",
       "تزکیہ کی ابتدا اور انتہا سب قلب کی اصلاح پر موقوف ہے۔ اللہ تعالیٰ پر یقین، تسلیم و رضا کی کیفیت، صبر و شکر کے جذبے، اطمینان و سکون، توکّل، اخلاص اور تقویٰ سبھی کا دارومدار قلب کی اصلاح پر ہوتا ہے۔",
     ],
+    methodUr:
+      "قلب کو روشن کرنے کا طریقہ : جس طرح تشہد میں اتحیات میں بیٹھتے ہیں اس طرح بیٹھ جائیں آنکھیں بند کر لیں دائیں بائیں کا خیال چھوڑ دیں پوری توجہ قلب پر مرکوز کریں قلب کس جگہ پر ہے اپنے سینے میں اِس جگہ کا خیال کر کے سانس اندر کھینچیں اور خیال کریں کے لفظ اللہ سانس کے ساتھ قلب میں چلا گیا اور سانس خارج کریں تو خیال کریں کے لفظ ھو خارج ہوا اور اللہ کی چوٹ لگے قلب پر۔۔ اللہ ھو کا ذکر کرنا ہے سانس اندر جائے تو اللہ سانس باہر آئے تو ھو ۔۔",
     discourseEn: [
       "Latifa-e-Qalb is a divine subtlety (Latifa-e-Rabbani) nested within the heart. Through its spiritual subtleties, the Qalb is immeasurably vast: the Divine Light (Noor) that neither the heavens nor the earth can contain finds room within the heart of a believer. Words reside upon the tongue, yet their true living essence — kaifiyat — dwells in the heart. This is Tasdiq bil-Qalb: affirmation by the tongue and verification by the heart.",
       "Spiritual states permeate directly from one heart into another. Just as the blessed company (suhbat) of Prophet Muhammad ﷺ elevated the believers to the honor of companionship, keeping the company of a realized guide (Sahib-e-Dil) continues to refine practical character and awaken Divine love and love of the Messenger ﷺ.",
@@ -1017,46 +1019,36 @@ export const MURAQABAH_PRACTICES: MuraqabahPractice[] = [
     steps: [
       {
         number: 1,
-        titleUr: "تشہد (اتحیات) کی نشست",
         titleEn: "Tashahhud Posture",
         titleAr: "جلسة التشهّد",
-        detailUr: "جس طرح نماز میں تشہد (اتحیات) میں بیٹھتے ہیں اسی طرح ادب اور سکون سے بیٹھ جائیں۔",
         detailEn: "Sit calmly with reverent composure just as in the Tashahhud (Attahiyyat) posture of prayer.",
         detailAr: "اجلس بأدب وسكينة كما تجلس في التشهّد (التحيات) في الصلاة.",
       },
       {
         number: 2,
-        titleUr: "آنکھیں بند اور یکسوئی",
         titleEn: "Close the Eyes & Release Distractions",
         titleAr: "إغماض العينين والتخلية",
-        detailUr: "آنکھیں نرمی سے بند کر لیں اور دائیں بائیں کے تمام خیالات چھوڑ دیں۔",
         detailEn: "Gently close your eyes and release all wandering thoughts to the right and left.",
         detailAr: "أغمض عينيك برفق واترك كل الخواطر يميناً وشمالاً.",
       },
       {
         number: 3,
-        titleUr: "قلب کے مقام پر مکمل توجہ",
         titleEn: "Focus Entirely Upon the Qalb",
         titleAr: "جمع التوجّه على موضع القلب",
-        detailUr: "اپنی پوری توجہ سینے میں بائیں جانب قلب کے مقام پر مرکوز کریں اور سنہری زرد نور کا تصور رکھیں۔",
-        detailEn: "Gather your full attention onto the locus of the heart in the left chest, sensing gentle golden-yellow light (Anwar-e-Zard).",
-        detailAr: "ركّز كامل توجّهك على موضع القلب في الجانب الأيسر من الصدر مستشعراً أنواره الذهبية الصفراء.",
+        detailEn: "Gather your full attention onto the place of the heart in your chest.",
+        detailAr: "ركّز كامل توجّهك على موضع القلب في صدرك.",
       },
       {
         number: 4,
-        titleUr: "سانس اندر: «اللّٰهُ» قلب میں",
         titleEn: "Inhale: Draw 'Allah' Into the Heart",
         titleAr: "الشهيق: إدخال لفظ «اللّٰهُ» إلى القلب",
-        detailUr: "آہستگی سے سانس اندر کھینچیں اور خیال کریں کہ اسمِ ذات «اللّٰهُ» سانس کے ساتھ سیدھا قلب میں اتر گیا۔",
         detailEn: "Draw a slow, unhurried breath inward and envision the sacred Name 'Allah' descending with the breath directly into the Qalb.",
         detailAr: "استنشق النَّفَس بهدوء وتصوّر أن لفظ الجلالة «اللّٰهُ» يدخل مع النَّفَس إلى عمق القلب.",
       },
       {
         number: 5,
-        titleUr: "سانس باہر: «هُوَ» اور قلب پر ضرب",
         titleEn: "Exhale: Release 'Hu' & Strike the Heart",
         titleAr: "الزفير: خروج «هُوَ» وضرب القلب بالذكر",
-        detailUr: "سانس خارج کریں تو خیال کریں کہ لفظ «هُوَ» خارج ہوا اور اسم «اللّٰهُ» کی لطیف چوٹ سیدھی قلب پر لگی — سانس اندر «اللّٰهُ»، سانس باہر «هُوَ»۔",
         detailEn: "As you exhale, release 'Hu' outward while sensing a gentle spiritual strike (zarb) of 'Allah' imprinting upon the Qalb — Inhale Allah, Exhale Hu.",
         detailAr: "أخرج النَّفَس وتصوّر خروج «هُوَ» مع وقعٍ لطيف لضرب اسم «اللّٰهُ» على القلب — شهيق «اللّٰهُ»، زفير «هُوَ».",
       },
@@ -1100,7 +1092,7 @@ export const GUIDED_JOURNEYS: GuidedJourney[] = [
         stems: KHALWAH_PURE_STEMS,
         candleZen: true,
         guidance:
-          "Sit in Tashahhud, close your eyes, let go of left and right, and rest all attention on the Qalb in the left chest.",
+          "Sit in Tashahhud, close your eyes, let go of left and right, and rest all attention on the heart.",
       },
       {
         id: "lq2",
@@ -1114,7 +1106,7 @@ export const GUIDED_JOURNEYS: GuidedJourney[] = [
         stems: KHALWAH_PURE_STEMS,
         candleZen: true,
         guidance:
-          "Inhale: draw 'Allah' into the Qalb. Exhale: release 'Hu' as a gentle strike of 'Allah' illuminates the heart in golden-yellow light.",
+          "Inhale: draw 'Allah' into the Qalb. Exhale: release 'Hu', and let 'Allah' strike the heart.",
       },
       {
         id: "lq3",

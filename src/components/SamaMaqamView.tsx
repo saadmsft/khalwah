@@ -352,7 +352,7 @@ export const SamaMaqamView: React.FC<SamaMaqamViewProps> = ({
                   Drop local Ney, Oud, or Recitation file
                 </span>
                 <span className="text-[10.5px]" style={{ color: "var(--ink-muted)" }}>
-                  100% offline · 3-band Low/Mid/Air split
+                  Stays on your device · 3-band Low/Mid/Air split
                 </span>
               </button>
             ) : (

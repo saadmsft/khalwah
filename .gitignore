@@ -4,3 +4,7 @@ dist
 *.log
 .playwright-mcp
 verify-*.png
+ios/build
+xcuserdata
+*.xcresult
+*.xcarchive
